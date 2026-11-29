@@ -68,7 +68,7 @@ void vga_clear() {
         for (char yy = 0; yy < VGA_SCREEN_Y; yy++) {
             cursor_x = xx;
             cursor_y = yy;
-            vga_putch(' ');
+            vga_putch_unsync(' ');
         }
     }
     cursor_x = 0;
