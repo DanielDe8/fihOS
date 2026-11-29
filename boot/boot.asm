@@ -1,4 +1,4 @@
-KERNEL_OFFSET equ 0x1000
+KERNEL_ADDRESS equ 0x1000
 
 [org 0x7c00]
 
@@ -37,7 +37,7 @@ main:
     movzx eax, byte [BOOT_DISK]
     MemPrintHex eax
 
-    call KERNEL_OFFSET
+    call KERNEL_ADDRESS
 
     MemPrint prot_msg
 

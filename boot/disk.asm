@@ -3,7 +3,7 @@
 xor ax, ax
 mov es, ax
 
-mov bx, KERNEL_OFFSET ; where to load to
+mov bx, KERNEL_ADDRESS ; where to load to
 mov al, 0x10 ; read x segments
 
 mov ah, 0x02 ; read sectors function
