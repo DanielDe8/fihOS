@@ -56,3 +56,10 @@ run_bin: $(OUT_DIR)/image.bin
 
 clean:
 	@rm -rf $(OUT_DIR) $(IMG_DIR)
+
+install:
+	sudo dd if=out/image.bin of=$(DEVICE) bs=512 conv=notrunc
+
+run_device:
+	sudo $(QEMU) -drive file=$(DEVICE),format=raw,if=ide,index=0
+
