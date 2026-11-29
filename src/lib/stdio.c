@@ -33,36 +33,22 @@ void printf(char *str, ...) {
                     str++;
                     break;
                 case 'd':
-                    int32_t int_arg = va_arg(args, int32_t);
-                    char itoa_res[ITOA_BUFFER_SIZE];
-                    itoa(int_arg, itoa_res);
-
-                    result[result_i] = 0; // null-terminate for strcat
-                    strcat(result, itoa_res);
-
-                    result_i += strlen(itoa_res);
-                    str++;
-                    break;
                 case 'u':
-                    uint32_t uint_arg = va_arg(args, uint32_t);
-                    char utoa_res[ITOA_BUFFER_SIZE];
-                    utoa(uint_arg, utoa_res);
-
-                    result[result_i] = 0; // null-terminate for strcat
-                    strcat(result, utoa_res);
-
-                    result_i += strlen(utoa_res);
-                    str++;
-                    break;
                 case 'x':
-                    uint32_t hex_arg = va_arg(args, uint32_t);
-                    char utohex_res[ITOA_BUFFER_SIZE];
-                    utohex(hex_arg, utohex_res);
+                    uint32_t num_arg = va_arg(args, uint32_t);
+                    char convert_res[ITOA_BUFFER_SIZE];
+                    if (*str == 'd') {
+                        itoa((int32_t) num_arg, convert_res);
+                    } else if (*str == 'u') {
+                        utoa(num_arg, convert_res);
+                    } else {
+                        utohex(num_arg, convert_res);
+                    }
 
                     result[result_i] = 0; // null-terminate for strcat
-                    strcat(result, utohex_res);
+                    strcat(result, convert_res);
 
-                    result_i += strlen(utohex_res);
+                    result_i += strlen(convert_res);
                     str++;
                     break;
                 default:
