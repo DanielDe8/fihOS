@@ -33,7 +33,7 @@ void printf(char *str, ...) {
                     str++;
                     break;
                 case 'd':
-                    uint32_t int_arg = va_arg(args, uint32_t);
+                    int32_t int_arg = va_arg(args, int32_t);
                     char itoa_res[ITOA_BUFFER_SIZE];
                     itoa(int_arg, itoa_res);
 

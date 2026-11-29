@@ -14,8 +14,9 @@ void itoa(int32_t n, char* out) {
 
     if (sign < 0) { // ugly solution
         strrev(out);
-        out[strlen(out)] = '-';
-        out[strlen(out)] = 0;
+        uint8_t out_len = strlen(out);
+        out[out_len] = '-';
+        out[out_len + 1] = 0;
         strrev(out);
     }
 }
