@@ -14,6 +14,10 @@ void console_puts(char* str) {
     vga_puts(str);
 }
 
+void console_clear() {
+    vga_clear();
+}
+
 void console_newline() {
     vga_newline();
 }
