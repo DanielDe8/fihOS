@@ -51,8 +51,8 @@ build: $(IMG)
 run: build
 	$(QEMU) -drive file=$(IMG) #-d in_asm,cpu
 
-run_bin: $(OUTDIR)/image.bin
+run_bin: $(OUT_DIR)/image.bin
 	$(QEMU) -hda $<
 
 clean:
-	@rm -rf $(OUTDIR) $(IMGDIR)
+	@rm -rf $(OUT_DIR) $(IMG_DIR)
