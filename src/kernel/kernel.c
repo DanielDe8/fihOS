@@ -12,9 +12,7 @@ void kmain() {
     console_newline();
 
     console_set_attr(VGA_LIGHT_GREEN, VGA_BLACK, VGA_BLINK_OFF);
-    // console_puts("fihOS> ");
-
-    printf("hello%shello, -42: %d, 42u: %u, 255 hex: 0x%x%s\n", " and ", -42, 42, 255, " (the end)");
-
+    puts("fihOS> ");
+    
     while (1);
 }
