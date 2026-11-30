@@ -13,7 +13,7 @@ HEADERS := $(shell find $(SRC_DIR) -type f -name "*.h")
 OBJ_FILES := $(patsubst $(SRC_DIR)/%.c, $(OUT_DIR)/%.o, $(C_SOURCES))
 
 CC := i386-elf-gcc
-CFLAGS := -ffreestanding -m32 -I$(INCLUDE_DIR) -Wall -Wextra
+CFLAGS := -ffreestanding -m32 -mgeneral-regs-only -I$(INCLUDE_DIR) -Wall -Wextra
 LD := i386-elf-ld
 ASM := nasm
 QEMU := qemu-system-i386

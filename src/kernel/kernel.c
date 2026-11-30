@@ -7,7 +7,9 @@
 void kmain() {
     console_set_attr(VGA_LIGHT_GREEN, VGA_BLACK, VGA_BLINK_OFF);
     console_clear();
-    
+
+    idt_init();
+
     puts("fihOS> ");
     
     while (1);
