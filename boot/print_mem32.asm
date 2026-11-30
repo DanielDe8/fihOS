@@ -1,28 +1,20 @@
 %macro MemPutch 1
-
-mov al, %1
-call putch_al
-
+    mov al, %1
+    call putch_al
 %endmacro
 
 %macro MemPrint 1
-
-mov esi, %1
-call print_esi_mem
-
+    mov esi, %1
+    call print_esi_mem
 %endmacro
 
 %macro MemPrintHex 1
-
-mov eax, %1
-call print_eax_hex
-
+    mov eax, %1
+    call print_eax_hex
 %endmacro
 
 %macro MemNL 0
-
-call mem_nl_32
-
+    call mem_nl_32
 %endmacro
 
 [bits 32]

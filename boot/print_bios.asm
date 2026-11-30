@@ -1,33 +1,25 @@
 %macro BiosPrint 1
-
-mov si, %1
-call print_si_bios
-
+    mov si, %1
+    call print_si_bios
 %endmacro
 
 %macro BiosPutch 1
+    inc byte [cursor_x]
 
-inc byte [cursor_x]
-
-mov ah, 0x0e
-mov al, %1
-int 0x10
-
+    mov ah, 0x0e
+    mov al, %1
+    int 0x10
 %endmacro
 
 %macro BiosCLS 0
-
-mov ah, 0x00
-mov al, 0x03
-int 0x10
-
+    mov ah, 0x00
+    mov al, 0x03
+    int 0x10
 %endmacro
 
 %macro BiosNL 0
-
-call nl_16
-call sync_cursor
-
+    call nl_16
+    call sync_cursor
 %endmacro
 
 [bits 16]
