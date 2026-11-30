@@ -9,8 +9,10 @@ IMG_DIR := ./img
 BOOT_DIR := ./boot
 INCLUDE_DIR := $(SRC_DIR)
 C_SOURCES := $(shell find $(SRC_DIR) -type f -name "*.c")
+ASM_SOURCES := $(shell find $(SRC_DIR) -type f -name "*.asm")
 HEADERS := $(shell find $(SRC_DIR) -type f -name "*.h")
-OBJ_FILES := $(patsubst $(SRC_DIR)/%.c, $(OUT_DIR)/%.o, $(C_SOURCES))
+OBJ_FILES := $(patsubst $(SRC_DIR)/%.c, $(OUT_DIR)/%.o, $(C_SOURCES)) \
+			 $(patsubst $(SRC_DIR)/%.asm, $(OUT_DIR)/%.o, $(ASM_SOURCES))
 
 CC := i386-elf-gcc
 CFLAGS := -ffreestanding -m32 -mgeneral-regs-only -I$(INCLUDE_DIR) -Wall -Wextra
