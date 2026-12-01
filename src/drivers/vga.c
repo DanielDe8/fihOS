@@ -7,13 +7,13 @@ static char* VGA_MEM = (char*) 0xb8000;
 
 static uint16_t cursor_x = 0;
 static uint16_t cursor_y = 0;
-static char char_attr = 0x07;
+static uint8_t char_attr = 0x07;
 
-inline void vga_set_attr(char fg, char bg, char blink) {
+inline void vga_set_attr(uint8_t fg, uint8_t bg, uint8_t blink) {
     char_attr = (blink << 7) + (bg << 4) + fg;
 }
 
-inline void vga_set_attr_char(char attr) {
+inline void vga_set_attr_char(uint8_t attr) {
     char_attr = attr;
 }
 
@@ -26,7 +26,7 @@ void vga_sync_cursor() {
 	outb(0x3D5, (uint8_t) ((cursor_offset >> 8) & 0xFF));
 }
 
-void vga_putch_attr(char ch, char attr) {
+void vga_putch_attr(char ch, uint8_t attr) {
     uint16_t cursor_offset = VGA_CURSOR_OFFSET(cursor_x, cursor_y);
     VGA_MEM[(cursor_offset * 2)] = ch;
     VGA_MEM[(cursor_offset * 2) + 1] = attr;
