@@ -15,3 +15,17 @@ static inline uint8_t inb(uint16_t port) {
 static inline void outb(uint16_t port, uint8_t val) {
     __asm__ volatile ("outb %b0, %w1" : : "a"(val), "Nd"(port) : "memory");
 }
+
+static inline void halt() {
+    while (1) {
+        __asm__ volatile ("cli; hlt");
+    }
+}
+
+static inline void enable_interrups() {
+    __asm__ volatile ("sti");
+}
+
+static inline void disable_interrups() {
+    __asm__ volatile ("sti");
+}
