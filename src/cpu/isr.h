@@ -3,12 +3,11 @@
 #include "lib/types.h"
 
 typedef struct {
-    // uint32_t ds;
-    // // pusha reverse
-    // uint32_t int_n;
-    // uint32_t error_code;
     uint32_t eip, cs, eflags, esp, ss;
 } __attribute__ ((packed)) int_frame_t;
 
-__attribute__ ((interrupt)) void excep_handler_err_code(int_frame_t *int_frame, uint32_t error_code);
-__attribute__ ((interrupt)) void excep_handler_no_err_code(int_frame_t *int_frame);
+void __attribute__ ((interrupt)) isr_default_exception_err(int_frame_t *int_frame, uint32_t error_code);
+void __attribute__ ((interrupt)) isr_default_exception_noerr(int_frame_t *int_frame);
+void __attribute__ ((interrupt)) isr_div_by_zero(int_frame_t *int_frame);
+void __attribute__ ((interrupt)) isr_breakpoint(int_frame_t *int_frame);
+void __attribute__ ((interrupt)) isr_double_fault(int_frame_t *int_frame, uint32_t error_code);
