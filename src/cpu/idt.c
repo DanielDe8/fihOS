@@ -13,8 +13,6 @@ void idt_init() {
 
     isr_init();
 
-    printf("Loading IDT...\n");
-
     __asm__ volatile ("lidt %0" : :  "m"(idtr));
 }
 
