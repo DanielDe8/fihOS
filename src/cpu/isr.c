@@ -21,7 +21,7 @@ void isr_init() {
     idt_set_entry(13, isr_general_protection, 0x8e);
 }
 
-void __attribute__ ((interrupt)) isr_default_exception_err(int_frame_t *int_frame, uint32_t error_code) {
+void __attribute__ ((interrupt)) isr_default_exception_err(int_frame_t* int_frame, uint32_t error_code) {
     (void) int_frame;
 
     console_set_attr_char(ATTR_ERROR);
@@ -29,7 +29,7 @@ void __attribute__ ((interrupt)) isr_default_exception_err(int_frame_t *int_fram
 
     halt();
 }
-void __attribute__ ((interrupt)) isr_default_exception_noerr(int_frame_t *int_frame) {
+void __attribute__ ((interrupt)) isr_default_exception_noerr(int_frame_t* int_frame) {
     (void) int_frame;
 
     console_set_attr_char(ATTR_ERROR);
@@ -37,7 +37,7 @@ void __attribute__ ((interrupt)) isr_default_exception_noerr(int_frame_t *int_fr
 
     halt();
 }
-void __attribute__ ((interrupt)) isr_div_by_zero(int_frame_t *int_frame) {
+void __attribute__ ((interrupt)) isr_div_by_zero(int_frame_t* int_frame) {
     (void) int_frame;
 
     console_set_attr_char(ATTR_ERROR);
@@ -45,7 +45,7 @@ void __attribute__ ((interrupt)) isr_div_by_zero(int_frame_t *int_frame) {
 
     halt();
 }
-void __attribute__ ((interrupt)) isr_breakpoint(int_frame_t *int_frame) {
+void __attribute__ ((interrupt)) isr_breakpoint(int_frame_t* int_frame) {
     (void) int_frame;
 
     console_set_attr_char(ATTR_ERROR);
@@ -53,7 +53,7 @@ void __attribute__ ((interrupt)) isr_breakpoint(int_frame_t *int_frame) {
 
     halt();
 }
-void __attribute__ ((interrupt)) isr_double_fault(int_frame_t *int_frame, uint32_t error_code) {
+void __attribute__ ((interrupt)) isr_double_fault(int_frame_t* int_frame, uint32_t error_code) {
     (void) int_frame;
     (void) error_code;
 
@@ -62,7 +62,7 @@ void __attribute__ ((interrupt)) isr_double_fault(int_frame_t *int_frame, uint32
 
     halt();
 }
-void __attribute__ ((interrupt)) isr_general_protection(int_frame_t *int_frame, uint32_t error_code) {
+void __attribute__ ((interrupt)) isr_general_protection(int_frame_t* int_frame, uint32_t error_code) {
     (void) int_frame;
 
     console_set_attr_char(ATTR_ERROR);
