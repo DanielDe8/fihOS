@@ -3,10 +3,6 @@
 #include "lib/types.h"
 
 // from https://wiki.osdev.org/Inline_Assembly/Examples#I.2FO_access
-static inline void io_wait() {
-    outb(0x80, 0);
-}
-
 static inline uint8_t inb(uint16_t port) {
     uint8_t ret;
     __asm__ volatile ("inb %w1, %b0"
@@ -20,10 +16,8 @@ static inline void outb(uint16_t port, uint8_t val) {
     __asm__ volatile ("outb %b0, %w1" : : "a"(val), "Nd"(port) : "memory");
 }
 
-static inline void halt() {
-    while (1) {
-        __asm__ volatile ("cli; hlt");
-    }
+static inline void io_wait() {
+    outb(0x80, 0);
 }
 
 static inline uint8_t inb_wait(uint16_t port) {
@@ -35,6 +29,12 @@ static inline uint8_t inb_wait(uint16_t port) {
 static inline void outb_wait(uint16_t port, uint8_t val) {
     outb(port, val);
     io_wait();
+}
+
+static inline void halt() {
+    while (1) {
+        __asm__ volatile ("cli; hlt");
+    }
 }
 
 static inline void enable_interrups() {
