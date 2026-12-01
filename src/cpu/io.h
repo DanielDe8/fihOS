@@ -16,6 +16,10 @@ static inline void outb(uint16_t port, uint8_t val) {
     __asm__ volatile ("outb %b0, %w1" : : "a"(val), "Nd"(port) : "memory");
 }
 
+static inline void io_wait() {
+    outb(0x80, 0);
+}
+
 static inline void halt() {
     while (1) {
         __asm__ volatile ("cli; hlt");
