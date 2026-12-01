@@ -42,5 +42,5 @@ static inline void enable_interrups() {
 }
 
 static inline void disable_interrups() {
-    __asm__ volatile ("sti");
+    __asm__ volatile ("cli");
 }
