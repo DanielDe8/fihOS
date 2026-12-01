@@ -3,6 +3,12 @@
 #include "lib/types.h"
 #include "cpu/io.h"
 
+static char* VGA_MEM = (char*) 0xb8000;
+
+static uint16_t cursor_x = 0;
+static uint16_t cursor_y = 0;
+static char char_attr = 0x07;
+
 inline void vga_set_attr(char fg, char bg, char blink) {
     char_attr = (blink << 7) + (bg << 4) + fg;
 }
