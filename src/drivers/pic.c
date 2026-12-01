@@ -28,7 +28,7 @@ void pic_remap(uint32_t offset_master, uint32_t offset_slave) {
 
 void pic_enable_irq(uint8_t irq) {
     if (irq < 8) {
-        pic1_mask &= !(1 << irq); // unmask irq if on master pic
+        pic1_mask &= ~(1 << irq); // unmask irq if on master pic
         outb_wait(PIC1_DATA, pic1_mask);
     } else {
         pic2_mask &= ~(1 << (irq - 8)); // unmask irq on slave
@@ -40,10 +40,10 @@ void pic_enable_irq(uint8_t irq) {
 
 void pic_disable_irq(uint8_t irq) {
     if (irq < 8) {
-        pic1_mask &= !(1 << irq); // mask irq if on master pic
+        pic1_mask |= (1 << irq); // mask irq if on master pic
         outb_wait(PIC1_DATA, pic1_mask);
     } else {
-        pic2_mask |= ~(1 << (irq - 8)); // mask irq on slave
+        pic2_mask |= (1 << (irq - 8)); // mask irq on slave
         outb_wait(PIC2_DATA, pic2_mask);
     }
 }
