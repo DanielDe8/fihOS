@@ -5,7 +5,7 @@
 #include "cpu/idt.h"
 
 void kmain() {
-    console_set_attr(VGA_LIGHT_GREEN, VGA_BLACK, VGA_BLINK_OFF);
+    console_set_attr_char(ATTR_GREENTEXT);
     console_clear();
 
     idt_init();
