@@ -2,6 +2,7 @@
 
 #include "lib/stdio.h"
 #include "cpu/io.h"
+#include "cpu/idt.h"
 #include "drivers/vga_attr.h"
 #include "kernel/console.h"
 
@@ -13,7 +14,7 @@ void isr_init() {
             idt_set_entry(entry_i, &isr_default_exception_noerr, 0x8e);
         }
     }
-    
+
     idt_set_entry(0, isr_div_by_zero, 0x8e);
     idt_set_entry(3, isr_breakpoint, 0x8e);
     idt_set_entry(8, isr_double_fault, 0x8e);
