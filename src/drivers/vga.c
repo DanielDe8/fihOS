@@ -7,6 +7,10 @@ inline void vga_set_attr(char fg, char bg, char blink) {
     char_attr = (blink << 7) + (bg << 4) + fg;
 }
 
+inline void vga_set_attr_char(char attr) {
+    char_attr = attr;
+}
+
 void vga_sync_cursor() {
     uint16_t cursor_offset = VGA_CURSOR_OFFSET(cursor_x, cursor_y);
 

@@ -6,6 +6,10 @@ void console_set_attr(char fg, char bg, char blink) {
     vga_set_attr(fg, bg, blink);
 }
 
+void console_set_attr_char(char attr)  {
+    vga_set_attr_char(attr);
+}
+
 void console_putch(char ch) {
     vga_putch(ch);
 }

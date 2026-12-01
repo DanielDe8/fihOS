@@ -14,6 +14,7 @@ static uint16_t cursor_y = 0;
 static char char_attr = 0x07;
 
 extern void vga_set_attr(char fg, char bg, char blink);
+extern void vga_set_attr_char(char attr); 
 void vga_sync_cursor();
 void vga_putch_attr(char ch, char attr);
 extern void vga_putch_unsync(char ch);
