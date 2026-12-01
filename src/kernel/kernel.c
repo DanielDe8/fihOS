@@ -3,6 +3,7 @@
 #include "kernel/console.h"
 #include "drivers/vga_attr.h"
 #include "drivers/pic.h"
+#include "drivers/keyboard.h"
 #include "cpu/idt.h"
 #include "cpu/io.h"
 
@@ -12,9 +13,10 @@ void kmain() {
 
     idt_init();
     pic_init();
+    keyboard_init();
     enable_interrups();
 
     puts("fihOS> ");
-    
+
     while (1);
 }
