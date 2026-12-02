@@ -33,6 +33,13 @@ void vga_putch_attr(char ch, uint8_t attr) {
 inline void vga_putch_unsync(char ch) {
     vga_putch_attr(ch, char_attr);
     cursor_x++;
+    if (cursor_x >= VGA_SCREEN_X) {
+        cursor_x = 0;
+        cursor_y++;
+    }
+    if (cursor_y >= VGA_SCREEN_Y) {
+        vga_scroll_up();
+    }
 }
 
 inline void vga_putch(char ch) {
@@ -83,12 +90,12 @@ void vga_scroll_up() {
 
     for (uint8_t yy = 0; yy < VGA_SCREEN_Y; yy++) {
         for (uint8_t xx = 0; xx < VGA_SCREEN_X; xx++) {
-            cursor_x = xx;
-            cursor_y = yy - 1;
             if (yy == VGA_SCREEN_Y - 1) { // last row
-
+                cursor_x = xx;
+                cursor_y = yy;
+                vga_putch_attr(0, char_attr);
             } else {
-
+                VGA_MEM[VGA_CURSOR_OFFSET(xx, yy)] = VGA_MEM[VGA_CURSOR_OFFSET(xx, yy + 1)];
             }
         }
     }
@@ -97,15 +104,3 @@ void vga_scroll_up() {
     cursor_y = cursor_y_res;
     vga_sync_cursor();
 }
-
-/*
-
-0
-1
-2
-3
-4
-
-5
-
-*/

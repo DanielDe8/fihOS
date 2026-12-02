@@ -17,3 +17,4 @@ extern void vga_newline();
 extern void vga_backspace();
 void vga_puts(char* str);
 void vga_clear();
+void vga_scroll_up();
