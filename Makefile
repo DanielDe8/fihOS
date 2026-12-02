@@ -22,9 +22,15 @@ QEMU := qemu-system-i386
 
 IMG := $(IMG_DIR)/$(NAME).iso
 
-$(OUT_DIR)/%.bin: */%.asm
+$(OUT_DIR)/%.bin: $(BOOT_DIR)/%.asm $(BOOT_DIR)/kernel_sectors.asm $(BOOT_DIR)/*.asm
 	@mkdir -p $(dir $@)
 	$(ASM) $< -f bin -o $@
+
+# bytes / 512 -> sectors; + 511 to ceil
+$(BOOT_DIR)/kernel_sectors.asm: $(OUT_DIR)/kernel.bin
+	@sectors=$$(( ($$(wc -c < $<) + 511) / 512 )); \
+	echo "KERNEL SECTORS: $$sectors"; \
+	echo "KERNEL_SECTORS equ $$sectors" > $@
 
 $(OUT_DIR)/%.o: */%.asm $(HEADERS)
 	@mkdir -p $(dir $@)
@@ -38,7 +44,7 @@ $(OUT_DIR)/kernel.bin: $(OUT_DIR)/kernel_entry.o $(OBJ_FILES)
 	@mkdir -p $(dir $@)
 	$(LD) -o $@ -Ttext 0x1000 $^ --oformat binary -e kmain
 
-$(OUT_DIR)/image.bin: $(OUT_DIR)/boot.bin $(OUT_DIR)/kernel.bin $(OUT_DIR)/zeroes.bin
+$(OUT_DIR)/image.bin: $(OUT_DIR)/boot.bin $(OUT_DIR)/kernel.bin
 	@mkdir -p $(dir $@)
 	cat $^ > $@
 
@@ -57,7 +63,7 @@ run_bin: $(OUT_DIR)/image.bin
 	$(QEMU) -hda $<
 
 clean:
-	@rm -rf $(OUT_DIR) $(IMG_DIR)
+	@rm -rf $(OUT_DIR) $(IMG_DIR) $(BOOT_DIR)/kernel_sectors.asm
 
 install: build
 	sudo dd if=out/image.bin of=$(DEVICE) bs=512 conv=notrunc
