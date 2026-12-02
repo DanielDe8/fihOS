@@ -3,7 +3,7 @@
 #include "lib/types.h"
 #include "cpu/io.h"
 
-static char* VGA_MEM = (char*) 0xb8000;
+static uint16_t* VGA_MEM = (uint16_t*) 0xb8000;
 
 static uint16_t cursor_x = 0;
 static uint16_t cursor_y = 0;
@@ -27,9 +27,7 @@ void vga_sync_cursor() {
 }
 
 void vga_putch_attr(char ch, uint8_t attr) {
-    uint16_t cursor_offset = VGA_CURSOR_OFFSET(cursor_x, cursor_y);
-    VGA_MEM[(cursor_offset * 2)] = ch;
-    VGA_MEM[(cursor_offset * 2) + 1] = attr;
+    VGA_MEM[VGA_CURSOR_OFFSET(cursor_x, cursor_y)] = (attr << 8) | ch;
 }
 
 inline void vga_putch_unsync(char ch) {
@@ -78,3 +76,36 @@ void vga_clear() {
     cursor_x = 0;
     cursor_y = 0;
 }
+
+void vga_scroll_up() {
+    uint8_t cursor_x_res = cursor_x;
+    uint8_t cursor_y_res = cursor_y - 1;
+
+    for (uint8_t yy = 0; yy < VGA_SCREEN_Y; yy++) {
+        for (uint8_t xx = 0; xx < VGA_SCREEN_X; xx++) {
+            cursor_x = xx;
+            cursor_y = yy - 1;
+            if (yy == VGA_SCREEN_Y - 1) { // last row
+
+            } else {
+
+            }
+        }
+    }
+
+    cursor_x = cursor_x_res;
+    cursor_y = cursor_y_res;
+    vga_sync_cursor();
+}
+
+/*
+
+0
+1
+2
+3
+4
+
+5
+
+*/
