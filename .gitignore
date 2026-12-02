@@ -3,4 +3,6 @@
 img/
 out/
 
+boot/kernel_sectors.asm
+
 **/.DS_Store
