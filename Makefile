@@ -66,7 +66,7 @@ clean:
 	@rm -rf $(OUT_DIR) $(IMG_DIR) $(BOOT_DIR)/kernel_sectors.asm
 
 install: build
-	sudo dd if=out/image.bin of=$(DEVICE) bs=512 conv=notrunc
+	sudo dd if=out/image.bin of=$(DEVICE) bs=512 conv=notrunc,sync
 
 run_device: build
 	sudo $(QEMU) -drive file=$(DEVICE),format=raw,if=ide,index=0
