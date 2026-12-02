@@ -1,4 +1,4 @@
-.PHONY: build img run run_bin clean
+.PHONY: all build run run_bin clean install run_device
 .DEFAULT_GOAL = build
 
 NAME := fihos
