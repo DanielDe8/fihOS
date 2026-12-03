@@ -61,6 +61,7 @@ inline void vga_newline() {
 
 inline void vga_backspace() {
     if (cursor_x == 0) {
+        if (cursor_y == 0) return;
         cursor_y--;
         cursor_x = VGA_SCREEN_X - 1;
     } else {
