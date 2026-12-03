@@ -16,7 +16,10 @@ void kmain() {
     keyboard_init();
     enable_interrupts();
 
-    puts("fihOS> ");
-
-    while (1) hlt();
+    while (1) {
+        puts("fihOS> ");
+        char in_buffer[FORMAT_BUFFER_SIZE];
+        console_gets(in_buffer, FORMAT_BUFFER_SIZE);
+        printf("%s\n", in_buffer);
+    }
 }
