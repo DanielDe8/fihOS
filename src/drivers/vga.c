@@ -67,7 +67,7 @@ inline void vga_backspace() {
     } else {
         cursor_x--;
     }
-    vga_setchar(0);
+    vga_setchar(' ');
     vga_sync_cursor();
 }
 
@@ -83,7 +83,7 @@ void vga_clear() {
         for (uint8_t yy = 0; yy < VGA_SCREEN_Y; yy++) {
             cursor_x = xx;
             cursor_y = yy;
-            vga_setchar(0);
+            vga_setchar(' ');
         }
     }
     cursor_x = 0;
