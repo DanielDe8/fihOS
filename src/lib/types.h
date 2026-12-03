@@ -6,3 +6,4 @@
 #define uint16_t unsigned short
 #define int32_t int
 #define uint32_t unsigned int
+#define bool_t uint8_t
