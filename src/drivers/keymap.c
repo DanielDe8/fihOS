@@ -1,6 +1,6 @@
 #include "keymap.h"
 
-const key_t keymap_scancode_set1[] = {
+const key_t keymap_scancode_set1[0x80] = {
     [0x29] = KEY_BACKTICK,
     [0x02] = KEY_1,
     [0x03] = KEY_2,
@@ -88,7 +88,7 @@ const key_t keymap_scancode_set1[] = {
     [0x2b] = KEY_BACKSLASH,
 };
 
-const char keymap_chars_base[] = {
+const char keymap_chars_base[KEY_MAX] = {
     [KEY_BACKTICK] = '`',
     [KEY_1] = '1',
     [KEY_2] = '2',
@@ -137,7 +137,7 @@ const char keymap_chars_base[] = {
     [KEY_B] = 'b',
     [KEY_N] = 'n',
     [KEY_M] = 'm',
-    [KEY_COMMA] = '"',
+    [KEY_COMMA] = ',',
     [KEY_PERIOD] = '.',
     [KEY_SLASH] = '/',
     // [KEY_RIGHT_SHIFT] = 'Right Shift',
@@ -176,7 +176,7 @@ const char keymap_chars_base[] = {
     [KEY_BACKSLASH] = '\\',
 };
 
-const char keymap_chars_shift[] = {
+const char keymap_chars_shift[KEY_MAX] = {
     [KEY_BACKTICK] = '~',
     [KEY_1] = '!',
     [KEY_2] = '@',
@@ -225,7 +225,7 @@ const char keymap_chars_shift[] = {
     [KEY_B] = 'B',
     [KEY_N] = 'N',
     [KEY_M] = 'M',
-    [KEY_COMMA] = '"',
+    [KEY_COMMA] = '<',
     [KEY_PERIOD] = '>',
     [KEY_SLASH] = '?',
     // [KEY_RIGHT_SHIFT] = '',
