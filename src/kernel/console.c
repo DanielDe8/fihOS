@@ -1,6 +1,9 @@
 #include "console.h"
 
+#include "lib/types.h"
+#include "lib/string.h" 
 #include "drivers/vga.h"
+#include "drivers/keyboard.h"
 
 void console_set_attr_custom(char fg, char bg, char blink) {
     vga_set_attr_custom(fg, bg, blink);
@@ -28,4 +31,31 @@ void console_newline() {
 
 void console_backspace() {
     vga_backspace();
+}
+
+char console_getch() {
+    return keyboard_getch_wait();
+}
+
+void console_gets(char* str, size_t str_size) {
+    char* dst = str;
+    char ch;
+    
+    do {
+        ch = console_getch();
+        if (ch == '\b') {
+            if (dst != str) { // length > 0
+                *--dst = 0;
+                console_backspace();
+            }
+        } else {
+            console_putch(ch);
+            if (ch != '\n') {
+                *dst++ = ch;
+            }
+            *dst = 0;
+        }
+    } while (ch != '\n' && strlen(str) != str_size - 1); // str_size - 1 to make room for \0
+
+    str[strlen(str)] = 0;
 }
