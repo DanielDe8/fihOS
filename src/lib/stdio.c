@@ -20,7 +20,7 @@ void printf(char *str, ...) {
     va_start(args, str);
 
     char result[FORMAT_BUFFER_SIZE];
-    uint8_t result_i = 0;
+    size_t result_i = 0;
 
     while (*str && result_i < FORMAT_BUFFER_SIZE-1) {
         if (*str != '%') {
