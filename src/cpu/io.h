@@ -37,6 +37,11 @@ static inline void halt() {
     }
 }
 
+static inline void hlt() {
+    __asm__ volatile ("hlt");
+}
+
+
 static inline void enable_interrups() {
     __asm__ volatile ("sti");
 }
