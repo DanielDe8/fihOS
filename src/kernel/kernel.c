@@ -14,9 +14,9 @@ void kmain() {
     idt_init();
     pic_init();
     keyboard_init();
-    enable_interrups();
+    enable_interrupts();
 
     puts("fihOS> ");
 
-    while (1);
+    while (1) hlt();
 }

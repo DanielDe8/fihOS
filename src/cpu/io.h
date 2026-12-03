@@ -41,11 +41,10 @@ static inline void hlt() {
     __asm__ volatile ("hlt");
 }
 
-
-static inline void enable_interrups() {
+static inline void enable_interrupts() {
     __asm__ volatile ("sti");
 }
 
-static inline void disable_interrups() {
+static inline void disable_interrupts() {
     __asm__ volatile ("cli");
 }
