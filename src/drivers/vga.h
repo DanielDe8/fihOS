@@ -10,7 +10,8 @@
 void vga_set_attr_custom(uint8_t fg, uint8_t bg, uint8_t blink);
 extern void vga_set_attr(uint8_t attr); 
 void vga_sync_cursor();
-void vga_setchar(char ch);
+void vga_setchar_at(char ch, uint16_t x, uint16_t y);
+extern void vga_setchar(char ch);
 void vga_putch_unsync(char ch);
 void vga_putch(char ch);
 void vga_newline();

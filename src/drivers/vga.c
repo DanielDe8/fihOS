@@ -26,8 +26,12 @@ void vga_sync_cursor() {
 	outb(0x3D5, (uint8_t) ((cursor_offset >> 8) & 0xFF));
 }
 
-void vga_setchar(char ch) {
-    VGA_MEM[VGA_CURSOR_OFFSET(cursor_x, cursor_y)] = (char_attr << 8) | ch;
+void vga_setchar_at(char ch, uint16_t x, uint16_t y) {
+    VGA_MEM[VGA_CURSOR_OFFSET(x, y)] = (char_attr << 8) | ch;
+}
+
+inline void vga_setchar(char ch) {
+    vga_setchar_at(ch, cursor_x, cursor_y);
 }
 
 void vga_putch_unsync(char ch) {
