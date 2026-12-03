@@ -6,6 +6,10 @@
 #include "lib/string.h"
 #include "kernel/console.h"
 
+void putch(char ch) {
+    console_putch(ch);
+}
+
 void puts(char *str) {
     console_puts(str);
 }

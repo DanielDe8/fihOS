@@ -3,17 +3,17 @@
 #include "lib/types.h"
 #include "cpu/io.h"
 
-static uint16_t* VGA_MEM = (uint16_t*) 0xb8000;
+static volatile uint16_t* VGA_MEM = (uint16_t*) 0xb8000;
 
 static uint16_t cursor_x = 0;
 static uint16_t cursor_y = 0;
-static uint8_t char_attr = 0x07;
+uint8_t char_attr = 0x07;
 
-inline void vga_set_attr(uint8_t fg, uint8_t bg, uint8_t blink) {
+void vga_set_attr_custom(uint8_t fg, uint8_t bg, uint8_t blink) {
     char_attr = (blink << 7) + (bg << 4) + fg;
 }
 
-inline void vga_set_attr_char(uint8_t attr) {
+inline void vga_set_attr(uint8_t attr) {
     char_attr = attr;
 }
 
@@ -26,23 +26,30 @@ void vga_sync_cursor() {
 	outb(0x3D5, (uint8_t) ((cursor_offset >> 8) & 0xFF));
 }
 
-void vga_putch_attr(char ch, uint8_t attr) {
-    VGA_MEM[VGA_CURSOR_OFFSET(cursor_x, cursor_y)] = (attr << 8) | ch;
+void vga_setchar(char ch) {
+    VGA_MEM[VGA_CURSOR_OFFSET(cursor_x, cursor_y)] = (char_attr << 8) | ch;
 }
 
-inline void vga_putch_unsync(char ch) {
-    vga_putch_attr(ch, char_attr);
-    cursor_x++;
-    if (cursor_x >= VGA_SCREEN_X) {
-        cursor_x = 0;
-        cursor_y++;
-    }
-    if (cursor_y >= VGA_SCREEN_Y) {
-        vga_scroll_up();
+void vga_putch_unsync(char ch) {
+    if (ch == '\n') {
+        vga_newline();
+    } else if (ch == '\b') {
+        vga_backspace();
+    } else {
+        vga_setchar(ch);
+        cursor_x++;
+
+        if (cursor_x >= VGA_SCREEN_X) {
+            cursor_x = 0;
+            cursor_y++;
+        }
+        if (cursor_y >= VGA_SCREEN_Y) {
+            vga_scroll_up();
+        }
     }
 }
 
-inline void vga_putch(char ch) {
+void vga_putch(char ch) {
     vga_putch_unsync(ch);
     vga_sync_cursor();
 }
@@ -53,21 +60,18 @@ inline void vga_newline() {
 }
 
 inline void vga_backspace() {
-    cursor_x--;
-    vga_putch_unsync(' ');
-    cursor_x--;
+    if (cursor_x == 0) {
+        cursor_y--;
+        cursor_x = VGA_SCREEN_X - 1;
+    } else {
+        cursor_x--;
+    }
+    vga_setchar(0);
 }
 
 void vga_puts(char* str) {
     while (*str) {
-        if (*str == '\n') {
-            vga_newline();
-        } else if (*str == '\b') {
-            vga_backspace();
-        } else {
-            vga_putch_unsync(*str);
-        }
-        str++;
+        vga_putch_unsync(*str++);
     }
     vga_sync_cursor();
 }
@@ -77,11 +81,12 @@ void vga_clear() {
         for (uint8_t yy = 0; yy < VGA_SCREEN_Y; yy++) {
             cursor_x = xx;
             cursor_y = yy;
-            vga_putch_unsync(' ');
+            vga_setchar(0);
         }
     }
     cursor_x = 0;
     cursor_y = 0;
+    vga_sync_cursor();
 }
 
 void vga_scroll_up() {
@@ -90,12 +95,12 @@ void vga_scroll_up() {
 
     for (uint8_t yy = 0; yy < VGA_SCREEN_Y; yy++) {
         for (uint8_t xx = 0; xx < VGA_SCREEN_X; xx++) {
+            cursor_x = xx;
+            cursor_y = yy;
             if (yy == VGA_SCREEN_Y - 1) { // last row
-                cursor_x = xx;
-                cursor_y = yy;
-                vga_putch_attr(0, char_attr);
+                vga_setchar(0);
             } else {
-                VGA_MEM[VGA_CURSOR_OFFSET(xx, yy)] = VGA_MEM[VGA_CURSOR_OFFSET(xx, yy + 1)];
+                vga_setchar(VGA_MEM[VGA_CURSOR_OFFSET(xx, yy + 1)]);
             }
         }
     }

@@ -7,12 +7,12 @@
 
 #define VGA_CURSOR_OFFSET(x,y) ((y) * VGA_SCREEN_X) + (x)
 
-extern void vga_set_attr(uint8_t fg, uint8_t bg, uint8_t blink);
-extern void vga_set_attr_char(uint8_t attr); 
+void vga_set_attr_custom(uint8_t fg, uint8_t bg, uint8_t blink);
+extern void vga_set_attr(uint8_t attr); 
 void vga_sync_cursor();
-void vga_putch_attr(char ch, uint8_t attr);
-extern void vga_putch_unsync(char ch);
-extern void vga_putch(char ch);
+void vga_setchar(char ch);
+void vga_putch_unsync(char ch);
+void vga_putch(char ch);
 extern void vga_newline();
 extern void vga_backspace();
 void vga_puts(char* str);

@@ -8,7 +8,7 @@
 #include "cpu/io.h"
 
 void kmain() {
-    console_set_attr_char(ATTR_GREENTEXT);
+    console_set_attr(ATTR_GREENTEXT);
     console_clear();
 
     idt_init();

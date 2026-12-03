@@ -24,7 +24,7 @@ void isr_init() {
 void __attribute__ ((interrupt)) isr_default_exception_err(int_frame_t* int_frame, uint32_t error_code) {
     (void) int_frame;
 
-    console_set_attr_char(ATTR_ERROR);
+    console_set_attr(ATTR_ERROR);
     printf("\nError 0x%x: unhandled", error_code);
 
     halt();
@@ -32,7 +32,7 @@ void __attribute__ ((interrupt)) isr_default_exception_err(int_frame_t* int_fram
 void __attribute__ ((interrupt)) isr_default_exception_noerr(int_frame_t* int_frame) {
     (void) int_frame;
 
-    console_set_attr_char(ATTR_ERROR);
+    console_set_attr(ATTR_ERROR);
     printf("\nError: unhandled (no error code)");
 
     halt();
@@ -40,7 +40,7 @@ void __attribute__ ((interrupt)) isr_default_exception_noerr(int_frame_t* int_fr
 void __attribute__ ((interrupt)) isr_div_by_zero(int_frame_t* int_frame) {
     (void) int_frame;
 
-    console_set_attr_char(ATTR_ERROR);
+    console_set_attr(ATTR_ERROR);
     printf("\nError: division by zero");
 
     halt();
@@ -48,7 +48,7 @@ void __attribute__ ((interrupt)) isr_div_by_zero(int_frame_t* int_frame) {
 void __attribute__ ((interrupt)) isr_breakpoint(int_frame_t* int_frame) {
     (void) int_frame;
 
-    console_set_attr_char(ATTR_ERROR);
+    console_set_attr(ATTR_ERROR);
     printf("\nError: BREAKPOINT!");
 
     halt();
@@ -57,7 +57,7 @@ void __attribute__ ((interrupt)) isr_double_fault(int_frame_t* int_frame, uint32
     (void) int_frame;
     (void) error_code;
 
-    console_set_attr_char(ATTR_ERROR);
+    console_set_attr(ATTR_ERROR);
     printf("\nError: DOUBLE FAULT!");
 
     halt();
@@ -65,7 +65,7 @@ void __attribute__ ((interrupt)) isr_double_fault(int_frame_t* int_frame, uint32
 void __attribute__ ((interrupt)) isr_general_protection(int_frame_t* int_frame, uint32_t error_code) {
     (void) int_frame;
 
-    console_set_attr_char(ATTR_ERROR);
+    console_set_attr(ATTR_ERROR);
     printf("\nError: general protection fault (0x%x)\n", error_code);
 
     halt();
