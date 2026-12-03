@@ -54,12 +54,16 @@ void vga_putch(char ch) {
     vga_sync_cursor();
 }
 
-inline void vga_newline() {
+void vga_newline() {
     cursor_x = 0;
     cursor_y++;
+    if (cursor_y >= VGA_SCREEN_Y) {
+        vga_scroll_up();
+    }
+    vga_sync_cursor();
 }
 
-inline void vga_backspace() {
+void vga_backspace() {
     if (cursor_x == 0) {
         if (cursor_y == 0) return;
         cursor_y--;
