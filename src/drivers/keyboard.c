@@ -8,9 +8,10 @@
 #include "cpu/io.h"
 #include "cpu/idt.h"
 #include "cpu/isr.h"
-#include "kernel/console.h"
 
-static uint8_t is_shift_pressed, is_caps_pressed = 0;
+static bool_t is_shift_pressed, is_caps_pressed = 0;
+static volatile bool_t key_available = 0;
+static volatile char last_key_char = 0;
 
 void keyboard_init() {
     ps2_init(PS2_KEYBOARD_IRQ, keyboard_isr);
@@ -32,7 +33,16 @@ void __attribute__ ((interrupt)) keyboard_isr(int_frame_t* int_frame) {
         is_caps_pressed = !is_caps_pressed;
     }
 
-    if (is_make && key_char) console_putch(key_char);
+    if (is_make && key_char) {
+        key_available = 1;
+        last_key_char = key_char;
+    }
 
     pic_send_eoi(1);
+}
+
+char keyboard_getch_wait() {
+    key_available = 0;
+    while (!key_available) hlt();
+    return last_key_char;
 }
