@@ -68,6 +68,7 @@ inline void vga_backspace() {
         cursor_x--;
     }
     vga_setchar(0);
+    vga_sync_cursor();
 }
 
 void vga_puts(char* str) {
