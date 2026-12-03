@@ -100,22 +100,16 @@ void vga_clear() {
 }
 
 void vga_scroll_up() {
-    uint8_t cursor_x_res = cursor_x;
-    uint8_t cursor_y_res = cursor_y - 1;
-
-    for (uint8_t yy = 0; yy < VGA_SCREEN_Y; yy++) {
+    for (uint8_t yy = 0; yy < VGA_SCREEN_Y - 1; yy++) {
         for (uint8_t xx = 0; xx < VGA_SCREEN_X; xx++) {
-            cursor_x = xx;
-            cursor_y = yy;
-            if (yy == VGA_SCREEN_Y - 1) { // last row
-                vga_setchar(0);
-            } else {
-                vga_setchar(VGA_MEM[VGA_CURSOR_OFFSET(xx, yy + 1)]);
-            }
+            VGA_MEM[VGA_CURSOR_OFFSET(xx, yy)] = VGA_MEM[VGA_CURSOR_OFFSET(xx, yy + 1)]; // move the lines
         }
     }
 
-    cursor_x = cursor_x_res;
-    cursor_y = cursor_y_res;
+    for (uint8_t xx = 0; xx < VGA_SCREEN_X; xx++) { 
+        vga_setchar_at(' ', xx, VGA_SCREEN_Y - 1); // clear the last one
+    } 
+
+    cursor_y = VGA_SCREEN_Y - 1;
     vga_sync_cursor();
 }
