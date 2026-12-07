@@ -38,6 +38,10 @@ char console_getch() {
 }
 
 void console_gets(char* str, size_t str_size) {
+    if (str_size == 0) return;
+
+    *str = 0;
+
     char* dst = str;
     char ch;
     
@@ -48,14 +52,15 @@ void console_gets(char* str, size_t str_size) {
                 *--dst = 0;
                 console_backspace();
             }
-        } else {
-            console_putch(ch);
+        } else if (strlen(str) != str_size - 1) { // str_size - 1 to make room for \0
             if (ch != '\n') {
                 *dst++ = ch;
+                console_putch(ch);
             }
             *dst = 0;
         }
-    } while (ch != '\n' && strlen(str) != str_size - 1); // str_size - 1 to make room for \0
+    } while (ch != '\n');
+    console_newline();
 
     str[strlen(str)] = 0;
 }
