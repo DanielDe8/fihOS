@@ -1,12 +1,12 @@
 #pragma once
 
-#define int8_t char
-#define uint8_t unsigned char
-#define int16_t short
-#define uint16_t unsigned short
-#define int32_t int
-#define uint32_t unsigned int
-#define size_t uint16_t
-#define bool_t uint8_t
+typedef signed char int8_t;
+typedef unsigned char uint8_t;
+typedef signed short int16_t;
+typedef unsigned short uint16_t;
+typedef signed int int32_t;
+typedef unsigned int uint32_t;
+typedef uint16_t size_t;
+typedef uint8_t bool_t;
 
 #define NULL 0
