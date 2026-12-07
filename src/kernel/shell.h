@@ -1,6 +1,7 @@
 #pragma once
 
-#define SHELL_BUFFER_SIZE 256
-#define SHELL_MAX_TOKENS 128
+#define SHELL_INP_BUFSIZE 256
+#define SHELL_TOK_BUFSIZE 128
+#define SHELL_TOK_DELIMITERS " \t\r\n"
 
 void shell_loop();
