@@ -1,6 +1,7 @@
 #include "lib/types.h"
 #include "lib/stdio.h"
 #include "kernel/console.h"
+#include "kernel/shell.h"
 #include "drivers/vga_attr.h"
 #include "drivers/pic.h"
 #include "drivers/keyboard.h"
@@ -16,10 +17,7 @@ void kmain() {
     keyboard_init();
     enable_interrupts();
 
-    while (1) {
-        puts("fihOS> ");
-        char in_buffer[FORMAT_BUFFER_SIZE];
-        console_gets(in_buffer, FORMAT_BUFFER_SIZE);
-        printf("%s\n", in_buffer);
-    }
+    shell_loop();
+
+    while (1);
 }
