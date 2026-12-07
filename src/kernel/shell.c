@@ -14,10 +14,10 @@ void shell_loop() {
 
         if (*input_buffer == 0) continue; // continue if empty
 
-        char* tokens[SHELL_TOK_BUFSIZE];
+        char* args[SHELL_ARGS_BUFSIZE];
 
-        size_t token_count = strsplit(input_buffer, SHELL_TOK_DELIMITERS, tokens, SHELL_TOK_BUFSIZE);
+        size_t argc = strsplit(input_buffer, SHELL_ARGS_DELIMITERS, args, SHELL_ARGS_BUFSIZE);
 
-        printf("command: %s, argc: %d\n", tokens[0], token_count);
+        printf("command: %s, argc: %d\n", args[0], argc);
     }
 }
