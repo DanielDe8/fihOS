@@ -15,6 +15,14 @@ void strcat(char* dest, const char* src) {
     }
 }
 
+const char* strchr(const char* str, char ch) {
+    do { 
+        if (*str == ch) return str;
+    } while (*str++);
+
+    return NULL;
+}
+
 void strrev(char* str) {
     if (!*str) return;
     for (size_t i = 0, j = strlen(str) - 1; i < j; i++, j--) {

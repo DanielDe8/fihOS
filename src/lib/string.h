@@ -4,5 +4,6 @@
 
 size_t strlen(const char* str);
 void strcat(char* dest, const char* src);
+const char* strchr(const char* str, char ch);
 void strrev(char* str);
 int16_t strcmp(const char* str1, const char* str2);

@@ -8,3 +8,5 @@
 #define uint32_t unsigned int
 #define size_t uint16_t
 #define bool_t uint8_t
+
+#define NULL 0
