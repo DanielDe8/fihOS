@@ -7,3 +7,4 @@ void strcat(char* dest, const char* src);
 const char* strchr(const char* str, char ch);
 void strrev(char* str);
 int16_t strcmp(const char* str1, const char* str2);
+size_t strsplit(char* str, const char* delimiters, char** tokens, size_t max_tokens);
