@@ -23,3 +23,8 @@ void strrev(char* str) {
         str[j] = c;
     }
 }
+
+int16_t strcmp(const char* str1, const char* str2) {
+    while (*str1 && (*str1 == *str2)) { str1++; str2++; }
+    return (uint8_t) *str1 - (uint8_t) *str2;
+}
