@@ -1,0 +1,11 @@
+#pragma once
+
+#include "lib/types.h"
+#include "lib/stdio.h"
+
+extern const char* command_strings[];
+extern uint8_t (*command_functions[])(size_t, char**);
+extern const size_t command_count;
+
+uint8_t cmd_fih(size_t argc, char** args);
+uint8_t cmd_help(size_t argc, char** args);
