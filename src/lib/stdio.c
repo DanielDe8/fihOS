@@ -14,7 +14,7 @@ void puts(char *str) {
     console_puts(str);
 }
 
-// %s = string, %d = signed decimal, %u = unsigned decimal, %x = (unsiged) hex
+// %s = string, %c = char, %d = signed decimal, %u = unsigned decimal, %x = (unsiged) hex
 void printf(char *str, ...) {
     va_list args;
     va_start(args, str);
@@ -34,6 +34,12 @@ void printf(char *str, ...) {
                     strcat(result, str_arg);
 
                     result_i += strlen(str_arg);
+                    str++;
+                    break;
+                case 'c':
+                    char chr_arg = (char) va_arg(args, uint32_t);
+
+                    result[result_i++] = chr_arg;
                     str++;
                     break;
                 case 'd':
