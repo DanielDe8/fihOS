@@ -5,10 +5,13 @@
 #include "kernel/console.h"
 #include "kernel/commands.h"
 
+uint8_t shell_status_code = 0;
+
 void shell_loop() {
     char input_buffer[SHELL_INP_BUFSIZE];
 
     while (1) {
+        printf("%d ", shell_status_code);
         puts("> ");
 
         console_gets(input_buffer, SHELL_INP_BUFSIZE);
@@ -17,8 +20,7 @@ void shell_loop() {
         size_t argc = strsplit(input_buffer, SHELL_ARGS_DELIMITERS, args, SHELL_ARGS_BUFSIZE);
         if (argc == 0) continue; // continue if empty
 
-        uint8_t status_code = shell_cmd(argc, args);
-        printf("%d ", status_code);
+        shell_status_code = shell_cmd(argc, args);
     }
 }
 
