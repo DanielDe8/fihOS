@@ -4,6 +4,7 @@
 #include "lib/string.h"
 #include "kernel/console.h"
 #include "kernel/commands.h"
+#include "drivers/vga_attr.h"
 
 uint8_t shell_status_code = 0;
 
@@ -11,8 +12,9 @@ void shell_loop() {
     char input_buffer[SHELL_INP_BUFSIZE];
 
     while (1) {
-        printf("%d ", shell_status_code);
+        if (shell_status_code) console_set_attr(ATTR_ERROR);
         puts("> ");
+        console_set_attr(ATTR_GREENTEXT);
 
         console_gets(input_buffer, SHELL_INP_BUFSIZE);
 
