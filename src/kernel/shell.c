@@ -18,21 +18,21 @@ void shell_loop() {
 
         console_gets(input_buffer, SHELL_INP_BUFSIZE);
 
-        char* args[SHELL_ARGS_BUFSIZE];
-        size_t argc = strsplit(input_buffer, SHELL_ARGS_DELIMITERS, args, SHELL_ARGS_BUFSIZE);
+        char* argv[SHELL_ARGS_BUFSIZE];
+        size_t argc = strsplit(input_buffer, SHELL_ARGS_DELIMITERS, argv, SHELL_ARGS_BUFSIZE);
         if (argc == 0) continue; // continue if empty
 
-        shell_status_code = shell_cmd(argc, args);
+        shell_status_code = shell_cmd(argc, argv);
     }
 }
 
-uint8_t shell_cmd(size_t argc, char** args) {
+uint8_t shell_cmd(size_t argc, char** argv) {
     for (size_t i = 0; i < command_count; i++) {
-        if (strcmp(args[0], command_strings[i]) == 0) {
-            return command_functions[i](argc, args);
+        if (strcmp(argv[0], command_strings[i]) == 0) {
+            return command_functions[i](argc, argv);
         }
     }
 
-    printf("error: command not found: %s\n", args[0]);
+    printf("error: command not found: %s\n", argv[0]);
     return 1;
 }

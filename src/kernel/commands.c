@@ -19,18 +19,18 @@ uint8_t (*command_functions[])(size_t, char**) = {
 
 const size_t command_count = sizeof(command_strings) / sizeof(const char*);
 
-uint8_t cmd_help(size_t argc, char** args) {
+uint8_t cmd_help(size_t argc, char** argv) {
     (void) argc;
-    (void) args;
+    (void) argv;
 
     printf("no help for you lil bro\n");
 
     return 0;
 }
 
-uint8_t cmd_echo(size_t argc, char** args) {
+uint8_t cmd_echo(size_t argc, char** argv) {
     for (size_t i = 1; i < argc; i++) {
-        puts(args[i]);
+        puts(argv[i]);
         putch(' ');
     }
     console_newline();
@@ -38,9 +38,9 @@ uint8_t cmd_echo(size_t argc, char** args) {
     return 0;
 }
 
-uint8_t cmd_status(size_t argc, char** args) {
+uint8_t cmd_status(size_t argc, char** argv) {
     (void) argc;
-    (void) args;
+    (void) argv;
 
     printf("%u\n", shell_status_code);
 

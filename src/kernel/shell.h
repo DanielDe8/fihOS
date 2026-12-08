@@ -9,4 +9,4 @@
 extern uint8_t shell_status_code;
 
 void shell_loop();
-uint8_t shell_cmd(size_t argc, char** args);
+uint8_t shell_cmd(size_t argc, char** argv);
