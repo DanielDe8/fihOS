@@ -2,7 +2,7 @@
 
 #include "lib/types.h"
 
-#define ITOA_BUFFER_SIZE 16
+#define STDLIB_ITOA_BUFSIZE 16
 
 void itoa(int32_t n, char* out);
 void utoa(uint32_t n, char* out);

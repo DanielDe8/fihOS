@@ -19,10 +19,10 @@ void printf(char *str, ...) {
     va_list args;
     va_start(args, str);
 
-    char result[FORMAT_BUFFER_SIZE];
+    char result[STDIO_FMT_BUFSIZE];
     size_t result_i = 0;
 
-    while (*str && result_i < FORMAT_BUFFER_SIZE-1) {
+    while (*str && result_i < STDIO_FMT_BUFSIZE - 1) {
         if (*str != '%') {
             result[result_i++] = *str++;
         } else {
@@ -46,7 +46,7 @@ void printf(char *str, ...) {
                 case 'u':
                 case 'x':
                     uint32_t num_arg = va_arg(args, uint32_t);
-                    char convert_res[ITOA_BUFFER_SIZE];
+                    char convert_res[STDIO_FMT_BUFSIZE];
                     if (*str == 'd') {
                         itoa((int32_t) num_arg, convert_res);
                     } else if (*str == 'u') {
