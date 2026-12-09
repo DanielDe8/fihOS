@@ -10,3 +10,4 @@ extern const size_t command_count;
 uint8_t cmd_help(size_t argc, char** argv);
 uint8_t cmd_echo(size_t argc, char** argv);
 uint8_t cmd_status(size_t argc, char** argv);
+uint8_t cmd_brainfuck(size_t argc, char** argv);

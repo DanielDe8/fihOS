@@ -4,17 +4,20 @@
 #include "lib/stdio.h"
 #include "kernel/console.h"
 #include "kernel/shell.h"
+#include "kernel/brainfuck.h"
 
 const char* command_strings[] = {
     "help",
     "echo",
-    "status"
+    "status",
+    "bf"
 };
 
 uint8_t (*command_functions[])(size_t, char**) = {
     &cmd_help,
     &cmd_echo,
-    &cmd_status
+    &cmd_status,
+    &cmd_brainfuck
 };
 
 const size_t command_count = sizeof(command_strings) / sizeof(const char*);
@@ -43,6 +46,20 @@ uint8_t cmd_status(size_t argc, char** argv) {
     (void) argv;
 
     printf("%u\n", shell_status_code);
+
+    return 0;
+}
+
+uint8_t cmd_brainfuck(size_t argc, char** argv) {
+    (void) argc;
+    (void) argv;
+
+    // bf_reset();
+    for (size_t i = 1; i < argc; i++) {
+        uint8_t ret_code = bf_exec_str(argv[i]);
+        if (ret_code != 0) return ret_code;
+    }
+    console_newline();
 
     return 0;
 }
