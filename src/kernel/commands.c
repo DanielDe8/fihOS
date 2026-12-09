@@ -10,14 +10,18 @@ const char* command_strings[] = {
     "help",
     "echo",
     "status",
-    "bf"
+    "bf",
+    "clear",
+    "cls"
 };
 
 uint8_t (*command_functions[])(size_t, char**) = {
     &cmd_help,
     &cmd_echo,
     &cmd_status,
-    &cmd_brainfuck
+    &cmd_brainfuck,
+    &cmd_clear,
+    &cmd_clear,
 };
 
 const size_t command_count = sizeof(command_strings) / sizeof(const char*);
@@ -57,6 +61,15 @@ uint8_t cmd_brainfuck(size_t argc, char** argv) {
         if (ret_code != 0) return ret_code;
     }
     console_newline();
+
+    return 0;
+}
+
+uint8_t cmd_clear(size_t argc, char** argv) {
+    (void) argc;
+    (void) argv;
+
+    console_clear();
 
     return 0;
 }
