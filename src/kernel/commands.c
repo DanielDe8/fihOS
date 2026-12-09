@@ -51,9 +51,6 @@ uint8_t cmd_status(size_t argc, char** argv) {
 }
 
 uint8_t cmd_brainfuck(size_t argc, char** argv) {
-    (void) argc;
-    (void) argv;
-
     // bf_reset();
     for (size_t i = 1; i < argc; i++) {
         uint8_t ret_code = bf_exec_str(argv[i]);
