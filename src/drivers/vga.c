@@ -17,6 +17,23 @@ inline void vga_set_attr(uint8_t attr) {
     char_attr = attr;
 }
 
+void vga_get_cursor(uint16_t* x, uint16_t* y) {
+    *x = cursor_x;
+    *y = cursor_y;
+}
+
+void vga_set_cursor(uint16_t x, uint16_t y) {
+    cursor_x = x;
+    cursor_y = y;
+    vga_sync_cursor();
+}
+
+void vga_move_cursor(uint16_t dx, uint16_t dy) {
+    cursor_x += dx;
+    cursor_y += dy;
+    vga_sync_cursor();
+}
+
 void vga_sync_cursor() {
     uint16_t cursor_offset = VGA_CURSOR_OFFSET(cursor_x, cursor_y);
 
