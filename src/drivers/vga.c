@@ -28,7 +28,7 @@ void vga_set_cursor(uint16_t x, uint16_t y) {
     vga_sync_cursor();
 }
 
-void vga_move_cursor(uint16_t dx, uint16_t dy) {
+void vga_move_cursor(int16_t dx, int16_t dy) {
     cursor_x += dx;
     cursor_y += dy;
     vga_sync_cursor();
