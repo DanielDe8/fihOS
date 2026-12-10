@@ -43,23 +43,23 @@ void console_gets(char* str, size_t str_size) {
     *str = 0;
 
     char* dst = str;
-    char ch;
+    key_event_t key_event;
     
     do {
-        ch = console_getch();
-        if (ch == '\b') {
+        key_event = keyboard_get_event_wait();
+        if (key_event.key_char == '\b') {
             if (dst != str) { // length > 0
                 *--dst = 0;
                 console_backspace();
             }
         } else if (strlen(str) != str_size - 1) { // str_size - 1 to make room for \0
-            if (ch != '\n') {
-                *dst++ = ch;
-                console_putch(ch);
+            if (key_event.key_char != '\n') {
+                *dst++ = key_event.key_char;
+                console_putch(key_event.key_char);
             }
             *dst = 0;
         }
-    } while (ch != '\n');
+    } while (key_event.key_char != '\n');
     console_newline();
 
     str[strlen(str)] = 0;
