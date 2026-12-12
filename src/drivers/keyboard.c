@@ -9,7 +9,7 @@
 #include "cpu/idt.h"
 #include "cpu/isr.h"
 
-static bool_t is_shift_pressed, is_caps_pressed = 0;
+static volatile bool_t shift_pressed, caps_lock_on = 0;
 static volatile bool_t key_available = 0;
 static volatile key_event_t last_key_event;
 
@@ -23,14 +23,14 @@ void __attribute__ ((interrupt)) keyboard_isr(int_frame_t* int_frame) {
     uint8_t scancode = inb(PS2_DATA_PORT);
     uint8_t is_make = !((scancode & 0x80) == 0x80); // most significant bit = 0 -> make else break
     key_t key = keymap_scancode_set1[scancode & 0x7f];
-    const char* current_keymap = is_shift_pressed ? keymap_chars_shift : keymap_chars_base; // use shifted keymap if shift is pressed
+    const char* current_keymap = shift_pressed ? keymap_chars_shift : keymap_chars_base; // use shifted keymap if shift is pressed
     char key_char = current_keymap[key];
-    if (is_caps_pressed && key_char >= 'a' && key_char <= 'z') key_char += ('A' - 'a'); // caps only changes the letters
+    if (caps_lock_on && key_char >= 'a' && key_char <= 'z') key_char += ('A' - 'a'); // caps only changes the letters
 
     if (key == KEY_LEFT_SHIFT || key == KEY_RIGHT_SHIFT) {
-        is_shift_pressed = is_make;
+        shift_pressed = is_make;
     } else if (key == KEY_CAPS_LOCK && is_make) {
-        is_caps_pressed = !is_caps_pressed;
+        caps_lock_on = !caps_lock_on;
     }
 
     if (is_make && key_char) {
