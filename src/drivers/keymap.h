@@ -109,5 +109,6 @@ typedef enum {
 } key_t;
 
 extern const key_t keymap_scancode_set1[0x80];
+extern const key_t keymap_scancode_set1_extended[0x80];
 extern const char keymap_chars_base[KEY_MAX];
 extern const char keymap_chars_shift[KEY_MAX];
