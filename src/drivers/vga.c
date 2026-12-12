@@ -56,7 +56,7 @@ void vga_putch_unsync(char ch) {
         vga_newline();
     } else if (ch == '\b') {
         vga_backspace();
-    } else {
+    } else if (ch) { // dont print \0
         vga_setchar(ch);
         cursor_x++;
 
