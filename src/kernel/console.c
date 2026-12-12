@@ -52,7 +52,7 @@ void console_gets(char* str, size_t str_size) {
                 *--dst = 0;
                 console_backspace();
             }
-        } else if (strlen(str) != str_size - 1) { // str_size - 1 to make room for \0
+        } else if (key_event.key_char && strlen(str) != str_size - 1) { // str_size - 1 to make room for \0
             if (key_event.key_char != '\n') {
                 *dst++ = key_event.key_char;
                 console_putch(key_event.key_char);
