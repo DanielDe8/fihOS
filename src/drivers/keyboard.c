@@ -62,5 +62,8 @@ key_event_t keyboard_get_event_wait() {
 }
 
 char keyboard_getch_wait() {
-    return keyboard_get_event_wait().key_char;
+    while (1) {
+        char key_char = keyboard_get_event_wait().key_char;
+        if (key_char) return key_char;
+    }
 }
