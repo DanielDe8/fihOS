@@ -8,3 +8,5 @@ const char* strchr(const char* str, char ch);
 void strrev(char* str);
 int16_t strcmp(const char* str1, const char* str2);
 size_t strsplit(char* str, const char* delimiters, char** tokens, size_t max_tokens);
+void strinsert(char* str, size_t at, char ch, size_t max_len);
+void strremove(char* str, size_t at);

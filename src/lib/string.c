@@ -52,3 +52,24 @@ size_t strsplit(char* str, const char* delimiters, char** tokens, size_t max_tok
 
     return token_i;
 }
+
+void strinsert(char* str, size_t at, char ch, size_t max_len) {
+    size_t len = strlen(str);
+    if (at > len || max_len == 0 || len >= max_len - 1) return; // can append at last index
+
+    for (size_t i = len; i > at; i--) {
+        str[i] = str[i - 1]; // a b c d e 0
+    }
+
+    str[at] = ch;
+    str[len + 1] = 0;
+}
+
+void strremove(char* str, size_t at) {
+    size_t len = strlen(str);
+    if (at >= len) return; // cant remove last index
+
+    for (size_t i = at; i < len; i++) {
+        str[i] = str[i + 1];
+    }
+}
