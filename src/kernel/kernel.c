@@ -1,5 +1,3 @@
-#include "lib/types.h"
-#include "lib/stdio.h"
 #include "kernel/console.h"
 #include "kernel/shell.h"
 #include "drivers/vga_attr.h"
