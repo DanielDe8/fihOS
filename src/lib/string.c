@@ -5,14 +5,13 @@
 size_t strlen(const char* str) {
     size_t len = 0;
     while (*str++) len++;
+
     return len;
 }
 
 void strcat(char* dest, const char* src) {
     dest += strlen(dest); // go to the end of the string
-    while (*src) {
-        *dest++ = *src++;
-    }
+    while (*src) *dest++ = *src++;
 }
 
 const char* strchr(const char* str, char ch) {
@@ -72,4 +71,38 @@ void strremove(char* str, size_t at) {
     for (size_t i = at; i < len; i++) {
         str[i] = str[i + 1];
     }
+}
+
+void* memcpy(void* dest, const void* src, size_t n) {
+    uint8_t* d = (uint8_t*) dest;
+    const uint8_t* s = (const uint8_t*) src;
+
+    while (n--) *d++ = *s++;
+
+    return dest;
+}
+
+void* memmove(void* dest, const void* src, size_t n) {
+    uint8_t* d = (uint8_t*) dest;
+    const uint8_t* s = (const uint8_t*) src;
+
+    if (d == s || n == 0) return dest;
+
+    if (s > d) { // source in front of destination = copy forward
+        while (n--) *d++ = *s++;
+    } else {
+        d += n - 1; // if n = 1 (copy one byte) d += 0
+        s += n - 1; // same for s
+
+        while (n--) *d-- = *s--;
+    }
+
+    return dest;
+}
+
+void* memset(void *dest, uint8_t val, size_t n) {
+    uint8_t* d = (uint8_t*) dest;
+    while (n--) *d++ = val;
+
+    return dest;
 }
