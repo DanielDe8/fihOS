@@ -40,24 +40,40 @@ char console_getch() {
 void console_gets(char* str, size_t str_size) {
     if (str_size == 0) return;
 
-    *str = 0;
-
-    char* dst = str;
     key_event_t key_event;
+    size_t cursor = 0;
     
+    str[cursor] = 0;
+
     do {
         key_event = keyboard_get_event_wait();
+        size_t len = strlen(str);
+
         if (key_event.key_char == '\b') {
-            if (dst != str) { // length > 0
-                *--dst = 0;
-                console_backspace();
+            if (cursor > 0) { // length > 0
+                strremove(str, --cursor);
+
+                vga_move_cursor(-1, 0);
+
+                vga_puts(&str[cursor]); // reprint string after the cursor
+                vga_putch(' '); // clear last char
+                
+                vga_move_cursor(-(len - cursor), 0); // restore cursor position
             }
-        } else if (key_event.key_char && strlen(str) != str_size - 1) { // str_size - 1 to make room for \0
+        } else if (key_event.key == KEY_LEFT_ARROW && cursor > 0) {
+            cursor--;
+            vga_move_cursor(-1, 0);
+        } else if (key_event.key == KEY_RIGHT_ARROW && cursor < len) {
+            cursor++;
+            vga_move_cursor(1, 0);
+        } else if (key_event.key_char && len != str_size - 1) { // str_size - 1 to make room for \0
             if (key_event.key_char != '\n') {
-                *dst++ = key_event.key_char;
-                console_putch(key_event.key_char);
+                strinsert(str, cursor++, key_event.key_char, str_size);
+
+                vga_puts(&str[cursor - 1]); // -1 to print the new char too
+
+                vga_move_cursor(-(len - cursor + 1), 0);
             }
-            *dst = 0;
         }
     } while (key_event.key_char != '\n');
     console_newline();
