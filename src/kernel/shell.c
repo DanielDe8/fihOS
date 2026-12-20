@@ -34,5 +34,5 @@ uint8_t shell_cmd(size_t argc, char** argv) {
     }
 
     printf("error: command not found: %s\n", argv[0]);
-    return 1;
+    return 127;
 }
