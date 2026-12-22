@@ -12,6 +12,8 @@ size_t strlen(const char* str) {
 void strcat(char* dest, const char* src) {
     dest += strlen(dest); // go to the end of the string
     while (*src) *dest++ = *src++;
+    
+    *dest = 0;
 }
 
 const char* strchr(const char* str, char ch) {
