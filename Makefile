@@ -20,7 +20,7 @@ LD := i386-elf-ld
 ASM := nasm
 QEMU := qemu-system-i386
 
-IMG := $(IMG_DIR)/$(NAME).iso
+IMG := $(IMG_DIR)/$(NAME).img
 
 KERNEL_ADDRESS := 0x10000
 
