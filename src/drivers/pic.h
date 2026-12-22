@@ -2,12 +2,10 @@
 
 #include "lib/types.h"
 
-#define PIC1 0x20
-#define PIC2 0xA0
-#define PIC1_CMD PIC1
-#define PIC2_CMD PIC2
-#define PIC1_DATA (PIC1+1)
-#define PIC2_DATA (PIC2+1)
+#define PIC1_CMD_PORT  0x20
+#define PIC1_DATA_PORT 0x21
+#define PIC2_CMD_PORT  0xA0
+#define PIC2_DATA_PORT 0xA1
 
 #define PIC_ICW1 0x11 // init, edge-triggered, 8086 - zero, cascaded, ICW4 present
 #define PIC_CASCADE_IRQ 2 // master pic irq to which the slave is connected
