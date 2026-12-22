@@ -11,6 +11,8 @@ const char* command_strings[] = {
     "echo",
     "status",
     "bf",
+    "bfreset",
+    "bfrst",
     "clear",
     "cls"
 };
@@ -20,6 +22,8 @@ uint8_t (*command_functions[])(size_t, char**) = {
     &cmd_echo,
     &cmd_status,
     &cmd_brainfuck,
+    &cmd_brainfuck_reset,
+    &cmd_brainfuck_reset,
     &cmd_clear,
     &cmd_clear,
 };
@@ -55,12 +59,20 @@ uint8_t cmd_status(size_t argc, char** argv) {
 }
 
 uint8_t cmd_brainfuck(size_t argc, char** argv) {
-    // bf_reset();
     for (size_t i = 1; i < argc; i++) {
         uint8_t ret_code = bf_exec_str(argv[i]);
         if (ret_code != 0) return ret_code;
     }
     console_newline();
+
+    return 0;
+}
+
+uint8_t cmd_brainfuck_reset(size_t argc, char** argv) {
+    (void) argc;
+    (void) argv;
+
+    bf_reset();
 
     return 0;
 }

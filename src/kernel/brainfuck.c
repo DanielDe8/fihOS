@@ -2,13 +2,14 @@
 
 #include "lib/types.h"
 #include "lib/stdio.h"
+#include "lib/string.h"
 #include "kernel/console.h"
 
 uint8_t bf_array[BF_ARRAY_SIZE];
 size_t bf_array_ptr = 0;
 
 void bf_reset() {
-    // TODO: clear bf_array
+    memset(&bf_array, 0, BF_ARRAY_SIZE);
     bf_array_ptr = 0;
 }
 
