@@ -22,6 +22,8 @@ QEMU := qemu-system-i386
 
 IMG := $(IMG_DIR)/$(NAME).iso
 
+KERNEL_ADDRESS := 0x10000
+
 $(OUT_DIR)/%.bin: $(BOOT_DIR)/%.asm $(BOOT_DIR)/kernel_sectors.asm $(BOOT_DIR)/*.asm
 	@mkdir -p $(dir $@)
 	$(ASM) $< -f bin -o $@
@@ -42,7 +44,7 @@ $(OUT_DIR)/%.o: */%.c $(HEADERS)
 
 $(OUT_DIR)/kernel.bin: $(OUT_DIR)/kernel_entry.o $(OBJ_FILES)
 	@mkdir -p $(dir $@)
-	$(LD) -o $@ -Ttext 0x1000 $^ --oformat binary -e kmain
+	$(LD) -o $@ -Ttext $(KERNEL_ADDRESS) $^ --oformat binary -e kmain
 
 $(OUT_DIR)/image.bin: $(OUT_DIR)/boot.bin $(OUT_DIR)/kernel.bin
 	@mkdir -p $(dir $@)

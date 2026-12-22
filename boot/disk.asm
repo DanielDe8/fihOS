@@ -1,10 +1,10 @@
 %include "boot/kernel_sectors.asm"
 
 %macro LoadKernel 0
-    xor ax, ax
-    mov es, ax
+    mov ax, KERNEL_SEGMENT
+    mov es, ax ; segment = KERNEL_SEGMENT
+    xor bx, bx ; offset = 0
 
-    mov bx, KERNEL_ADDRESS ; where to load to
     mov al, KERNEL_SECTORS ; read x sectors
     mov ah, 0x02 ; read sectors function
     mov ch, 0 ; cylinder 0
