@@ -1,3 +1,5 @@
+#include "lib/types.h"
+#include "lib/string.h"
 #include "kernel/console.h"
 #include "kernel/shell.h"
 #include "drivers/vga_attr.h"
@@ -6,7 +8,12 @@
 #include "cpu/idt.h"
 #include "cpu/io.h"
 
+extern uint8_t __bss_start; // from the default linker script
+extern uint8_t _end;
+
 void kmain() {
+    memset(&__bss_start, 0, &_end - &__bss_start); // clear .bss
+
     console_set_attr(ATTR_GREENTEXT);
     console_clear();
 
