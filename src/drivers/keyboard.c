@@ -9,7 +9,7 @@
 #include "cpu/idt.h"
 #include "cpu/isr.h"
 
-static volatile bool_t shift_pressed, caps_lock_on = 0;
+static volatile bool_t shift_pressed = 0, caps_lock_on = 0;
 static volatile bool_t extended_scancode = 0;
 static volatile bool_t key_available = 0;
 static volatile key_event_t last_key_event;
