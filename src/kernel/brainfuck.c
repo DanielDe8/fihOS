@@ -26,11 +26,13 @@ uint8_t bf_exec_str(const char* str) {
                 break;
             }
             case '<': {
+                if (bf_array_ptr == 0) bf_array_ptr = BF_ARRAY_SIZE; // gets decremented immediately
                 bf_array_ptr--;
                 break;
             }
             case '>': {
                 bf_array_ptr++;
+                if (bf_array_ptr == BF_ARRAY_SIZE) bf_array_ptr = 0;
                 break;
             }
             case ',': {
