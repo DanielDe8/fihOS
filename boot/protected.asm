@@ -17,6 +17,6 @@
         mov gs, ax
         mov ss, ax
 
-        mov esp, 0x9c00
+        mov esp, STACK_ADDRESS
         ; continue in protected mode
 %endmacro

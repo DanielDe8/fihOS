@@ -1,5 +1,6 @@
 KERNEL_ADDRESS equ 0x10000
 KERNEL_SEGMENT equ KERNEL_ADDRESS / 16 ; KERNEL_ADDRESS = (KERNEL_SEGMENT * 16) + offset (0)
+STACK_ADDRESS equ 0x9c00
 
 [org 0x7c00]
 
@@ -17,7 +18,7 @@ main:
     xor ax, ax
     mov ds, ax
     mov ss, ax
-    mov sp, 0x9c00
+    mov sp, STACK_ADDRESS
     cld
 
     mov [BOOT_DISK], dl
