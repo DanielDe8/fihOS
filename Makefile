@@ -44,7 +44,7 @@ $(OUT_DIR)/%.o: */%.c $(HEADERS)
 
 $(OUT_DIR)/kernel.bin: $(OUT_DIR)/kernel_entry.o $(OBJ_FILES)
 	@mkdir -p $(dir $@)
-	$(LD) -o $@ -Ttext $(KERNEL_ADDRESS) $^ --oformat binary -e kmain
+	$(LD) -o $@ -Ttext $(KERNEL_ADDRESS) $^ --oformat binary -e kernel_entry
 
 $(OUT_DIR)/image.bin: $(OUT_DIR)/boot.bin $(OUT_DIR)/kernel.bin
 	@mkdir -p $(dir $@)

@@ -2,5 +2,8 @@
 
 [extern kmain]
 
-call kmain
-jmp $
+global kernel_entry
+
+kernel_entry:
+    call kmain
+    jmp $
