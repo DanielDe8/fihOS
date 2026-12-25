@@ -50,9 +50,9 @@ uint8_t bf_exec_str(const char* str) {
                     bf_src_ptr++; // skip this char
 
                     while (depth > 0) {
-                       if (str[bf_src_ptr] == '[') depth++;
-                       else if (str[bf_src_ptr] == ']') depth--;
-                       bf_src_ptr++;
+                        if (str[bf_src_ptr] == '[') depth++;
+                        else if (str[bf_src_ptr] == ']') depth--;
+                        bf_src_ptr++;
                     }
                     bf_src_ptr--; // loop skips one
 
@@ -66,9 +66,9 @@ uint8_t bf_exec_str(const char* str) {
                     bf_src_ptr--; // skip this char
 
                     while (depth > 0) {
-                       if (str[bf_src_ptr] == '[') depth--;
-                       else if (str[bf_src_ptr] == ']') depth++;
-                       bf_src_ptr--;
+                        if (str[bf_src_ptr] == '[') depth--;
+                        else if (str[bf_src_ptr] == ']') depth++;
+                        bf_src_ptr--;
                     }
                     bf_src_ptr++; // loop skips one
 
