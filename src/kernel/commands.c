@@ -2,6 +2,7 @@
 
 #include "lib/types.h"
 #include "lib/stdio.h"
+#include "drivers/disk.h"
 #include "kernel/console.h"
 #include "kernel/shell.h"
 #include "kernel/brainfuck.h"
@@ -14,7 +15,8 @@ const char* command_strings[] = {
     "bfreset",
     "bfrst",
     "clear",
-    "cls"
+    "cls",
+    "disklist",
 };
 
 uint8_t (*command_functions[])(size_t, char**) = {
@@ -26,6 +28,7 @@ uint8_t (*command_functions[])(size_t, char**) = {
     &cmd_brainfuck_reset,
     &cmd_clear,
     &cmd_clear,
+    &cmd_disklist
 };
 
 const size_t command_count = sizeof(command_strings) / sizeof(const char*);
@@ -82,6 +85,16 @@ uint8_t cmd_clear(size_t argc, char** argv) {
     (void) argv;
 
     console_clear();
+
+    return 0;
+}
+
+uint8_t cmd_disklist(size_t argc, char** argv) {
+    (void) argc;
+    (void) argv;
+
+    disk_list();
+    console_newline();
 
     return 0;
 }
