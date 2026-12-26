@@ -21,6 +21,7 @@ ASM := nasm
 QEMU := qemu-system-i386
 
 IMG := $(IMG_DIR)/$(NAME).img
+IMG2 := disk2.img
 
 KERNEL_ADDRESS := 0x10000
 
@@ -55,17 +56,22 @@ $(IMG): $(OUT_DIR)/image.bin
 	dd if=/dev/zero of=$@ bs=512 count=2880
 	dd if=$< of=$@ bs=512 conv=notrunc
 
+$(IMG2):
+	@mkdir -p $(dir $@)
+	dd if=/dev/zero of=$(IMG2) bs=512 count=2048
+
 all: clean build
 build: $(IMG)
 
-run: build
-	$(QEMU) -drive file=$(IMG) #-d in_asm,cpu
+run: $(IMG) $(IMG2)
+	$(QEMU) -drive file=$(IMG),format=raw,if=ide,index=0 \
+			-drive file=$(IMG2),format=raw,if=ide,index=1 #-d in_asm,cpu
 
 run_bin: $(OUT_DIR)/image.bin
 	$(QEMU) -hda $<
 
 clean:
-	@rm -rf $(OUT_DIR) $(IMG_DIR) $(BOOT_DIR)/kernel_sectors.asm
+	@rm -rf $(OUT_DIR) $(IMG_DIR) $(BOOT_DIR)/kernel_sectors.asm $(IMG2)
 
 install: build
 	sudo dd if=out/image.bin of=$(DEVICE) bs=512 conv=notrunc,sync
