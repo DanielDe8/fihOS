@@ -6,8 +6,8 @@
 #include "drivers/ps2.h"
 #include "drivers/keymap.h"
 #include "cpu/io.h"
-#include "cpu/idt.h"
 #include "cpu/isr.h"
+#include "cpu/irq.h"
 
 static volatile bool_t shift_pressed = 0, caps_lock_on = 0;
 static volatile bool_t extended_scancode = 0;
@@ -15,7 +15,7 @@ static volatile bool_t key_available = 0;
 static volatile key_event_t last_key_event;
 
 void keyboard_init() {
-    ps2_init(PS2_KEYBOARD_IRQ, keyboard_isr);
+    irq_install(PS2_KEYBOARD_IRQ, keyboard_isr);
 }
 
 void __attribute__ ((interrupt)) keyboard_isr(int_frame_t* int_frame) {
