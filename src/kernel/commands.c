@@ -2,10 +2,12 @@
 
 #include "lib/types.h"
 #include "lib/stdio.h"
-#include "drivers/disk.h"
 #include "kernel/console.h"
 #include "kernel/shell.h"
 #include "kernel/brainfuck.h"
+#include "drivers/disk.h"
+#include "drivers/pit.h"
+#include "cpu/io.h"
 
 const char* command_strings[] = {
     "help",
@@ -16,6 +18,7 @@ const char* command_strings[] = {
     "bfrst",
     "clear",
     "cls",
+    "sleep",
     "disklist",
 };
 
@@ -28,7 +31,8 @@ uint8_t (*command_functions[])(size_t, char**) = {
     &cmd_brainfuck_reset,
     &cmd_clear,
     &cmd_clear,
-    &cmd_disklist
+    &cmd_sleep,
+    &cmd_disklist,
 };
 
 const size_t command_count = sizeof(command_strings) / sizeof(const char*);
@@ -85,6 +89,20 @@ uint8_t cmd_clear(size_t argc, char** argv) {
     (void) argv;
 
     console_clear();
+
+    return 0;
+}
+
+uint8_t cmd_sleep(size_t argc, char** argv) {
+    (void) argv;
+
+    uint32_t start_milis = pit_milis;
+
+    if (argc < 2) return 1;
+
+    while (pit_milis - start_milis < 1000) { // TODO: argv parsing (no atoi yet)
+        hlt();
+    }
 
     return 0;
 }
