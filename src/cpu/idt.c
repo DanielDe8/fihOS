@@ -2,6 +2,7 @@
 
 #include "lib/types.h"
 #include "lib/stdio.h"
+#include "cpu/gdt.h"
 #include "cpu/isr.h"
 
 typedef struct {
@@ -33,7 +34,7 @@ void idt_set_entry(uint8_t index, void* isr, uint8_t flags) {
     idt_entry_t* idt_entry = &idt[index];
 
     idt_entry->isr_address_low = (uint32_t) isr & 0xffff;
-    idt_entry->kernel_code_segment = 0x8;
+    idt_entry->kernel_code_segment = gdt_kernel_cs;
     idt_entry->zero = 0;
     idt_entry->flags = flags;
     idt_entry->isr_address_high = ((uint32_t) isr >> 16) & 0xffff;
