@@ -6,6 +6,7 @@
 #include "drivers/pic.h"
 #include "drivers/disk.h"
 #include "drivers/keyboard.h"
+#include "drivers/pit.h"
 #include "drivers/ata_pio.h"
 #include "cpu/gdt.h"
 #include "cpu/idt.h"
@@ -24,6 +25,7 @@ void kmain() {
     idt_init();
     pic_init();
     keyboard_init();
+    pit_init();
     disk_init();
     enable_interrupts();
 
