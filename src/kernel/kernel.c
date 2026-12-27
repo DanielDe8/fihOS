@@ -7,6 +7,7 @@
 #include "drivers/disk.h"
 #include "drivers/keyboard.h"
 #include "drivers/ata_pio.h"
+#include "cpu/gdt.h"
 #include "cpu/idt.h"
 #include "cpu/io.h"
 
@@ -19,6 +20,7 @@ void kmain() {
     console_set_attr(ATTR_GREENTEXT);
     console_clear();
 
+    gdt_init();
     idt_init();
     pic_init();
     keyboard_init();
