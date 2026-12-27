@@ -7,7 +7,6 @@ STACK_ADDRESS equ 0x9c00
 jmp 0:main
 
 %include "boot/vars.asm"
-%include "boot/print_mem32.asm"
 %include "boot/print_bios.asm"
 %include "boot/disk.asm"
 %include "boot/gdt.asm"
@@ -33,15 +32,7 @@ main:
     ProtectedSwitch
     [bits 32]
 
-    MemPrint prot_msg
-
-    MemPrint disk_info_msg
-    movzx eax, byte [BOOT_DISK]
-    MemPrintHex eax
-
     call KERNEL_ADDRESS
-
-    MemPrint prot_msg
 
     jmp $
 
