@@ -26,7 +26,7 @@ void idt_init() {
 
     isr_init();
 
-    __asm__ volatile ("lidt %0" : :  "m"(idtr));
+    __asm__ volatile ("lidt %0" : : "m"(idtr) : "memory");
 }
 
 void idt_set_entry(uint8_t index, void* isr, uint8_t flags) {
