@@ -58,7 +58,7 @@ $(IMG): $(OUT_DIR)/image.bin
 
 $(IMG2):
 	@mkdir -p $(dir $@)
-	dd if=/dev/zero of=$(IMG2) bs=512 count=2048
+	mkfs.fat -C -F 16 -S 512 -s 4 -n DISK2 $@ 16384
 
 all: clean build
 build: $(IMG)
