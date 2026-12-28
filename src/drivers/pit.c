@@ -6,7 +6,7 @@
 #include "cpu/isr.h"
 #include "cpu/irq.h"
 
-uint32_t pit_milis;
+volatile uint32_t pit_milis;
 
 void pit_init() {
     outb(PIT_CMD_PORT, 0b00110110); // init

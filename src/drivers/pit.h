@@ -10,7 +10,7 @@
 #define PIT_FREQUENCY 1193182
 #define PIT_HZ 1000
 
-extern uint32_t pit_milis;
+extern volatile uint32_t pit_milis;
 
 void pit_init();
 void __attribute__ ((interrupt)) pit_isr(int_frame_t* int_frame);
