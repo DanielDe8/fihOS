@@ -7,6 +7,7 @@
 disk_t disks[4];
 uint8_t disks_n;
 uint16_t disk_buffer[256];
+uint8_t* disk_buffer8 = (uint8_t*) &disk_buffer;
 
 uint8_t disk_read(uint8_t* buffer, uint8_t disk, uint32_t lba, uint8_t sector_count) {
     return ata_pio_read((uint16_t*) buffer, lba, sector_count, disks[disk].drive);

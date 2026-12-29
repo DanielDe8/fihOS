@@ -11,6 +11,7 @@ typedef struct {
 extern disk_t disks[4];
 extern uint8_t disks_n;
 extern uint16_t disk_buffer[256];
+extern uint8_t* disk_buffer8;
 
 uint8_t disk_read(uint8_t* buffer, uint8_t disk, uint32_t lba, uint8_t sector_count);
 uint8_t disk_write(const uint8_t* buffer, uint8_t disk, uint32_t lba, uint8_t sector_count);
