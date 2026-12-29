@@ -17,7 +17,11 @@ void console_putch(char ch) {
     vga_putch(ch);
 }
 
-void console_puts(char* str) {
+void console_write(const char* buf, size_t size) {
+    vga_write(buf, size);
+}
+
+void console_puts(const char* str) {
     vga_puts(str);
 }
 

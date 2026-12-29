@@ -19,6 +19,7 @@ void vga_putch_unsync(char ch);
 void vga_putch(char ch);
 void vga_newline();
 void vga_backspace();
-void vga_puts(char* str);
+void vga_write(const char* buf, size_t size);
+void vga_puts(const char* str);
 void vga_clear();
 void vga_scroll_up();

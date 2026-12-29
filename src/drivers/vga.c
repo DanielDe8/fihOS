@@ -96,10 +96,13 @@ void vga_backspace() {
     vga_sync_cursor();
 }
 
-void vga_puts(char* str) {
-    while (*str) {
-        vga_putch_unsync(*str++);
-    }
+void vga_write(const char* buf, size_t size) {
+    while (size--) vga_putch_unsync(*buf++);
+    vga_sync_cursor();
+}
+
+void vga_puts(const char* str) {
+    while (*str) vga_putch_unsync(*str++);
     vga_sync_cursor();
 }
 
