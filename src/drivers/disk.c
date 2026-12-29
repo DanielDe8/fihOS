@@ -8,12 +8,12 @@ disk_t disks[4];
 uint8_t disks_n;
 uint16_t disk_buffer[256];
 
-uint8_t disk_read(uint8_t disk, uint32_t lba, uint8_t sector_count) {
-    return ata_pio_read(disk_buffer, lba, sector_count, disks[disk].drive);
+uint8_t disk_read(uint8_t* buffer, uint8_t disk, uint32_t lba, uint8_t sector_count) {
+    return ata_pio_read((uint16_t*) buffer, lba, sector_count, disks[disk].drive);
 }
 
-uint8_t disk_write(uint8_t disk, uint32_t lba, uint8_t sector_count) {
-    return ata_pio_write(disk_buffer, lba, sector_count, disks[disk].drive);
+uint8_t disk_write(const uint8_t* buffer, uint8_t disk, uint32_t lba, uint8_t sector_count) {
+    return ata_pio_write((uint16_t*) buffer, lba, sector_count, disks[disk].drive);
 }
 
 uint8_t disk_flush() {
@@ -24,7 +24,7 @@ void disk_init() {
     for (uint8_t drive_i = 0; drive_i < 2; drive_i++) {
         uint8_t status = ata_pio_id(disk_buffer, drive_i);
 
-        printf("[Drive %d] ", drive_i);
+        printf("[DISK] (Drive %d) ", drive_i);
 
         if (status == 0) {
             disks[disks_n].drive = drive_i;
