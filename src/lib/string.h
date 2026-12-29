@@ -10,6 +10,7 @@ int16_t strcmp(const char* str1, const char* str2);
 size_t strsplit(char* str, const char* delimiters, char** tokens, size_t max_tokens);
 void strinsert(char* str, size_t at, char ch, size_t max_len);
 void strremove(char* str, size_t at);
+void strtrimend(char* str, char ch);
 void* memcpy(void* dest, const void* src, size_t n);
 void* memmove(void* dest, const void* src, size_t n);
 void* memset(void *dest, uint8_t val, size_t n);

@@ -1,6 +1,7 @@
 #include "disk.h"
 
 #include "lib/types.h"
+#include "lib/string.h"
 #include "lib/stdio.h"
 #include "drivers/ata_pio.h"
 
@@ -37,12 +38,8 @@ void disk_init() {
                 disks[disks_n].model[(model_i * 2) + 1] = model_word & 0xff;
             }
 
-            for (uint8_t model_i = 40; model_i > 0; model_i--) {
-                if (disks[disks_n].model[model_i] != ' ' && model_i != 40) { 
-                    disks[disks_n].model[model_i + 1] = 0; // null terminate to cut trailing spaces
-                    break;
-                }
-            }
+            disks[disks_n].model[40] = 0; // null-terminate for strtrimend
+            strtrimend(disks[disks_n].model, ' ');
 
             disks[disks_n].sectors = ((uint32_t*) disk_buffer)[30]; // 60th and 61st 16-bit word
 

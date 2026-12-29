@@ -75,6 +75,17 @@ void strremove(char* str, size_t at) {
     }
 }
 
+void strtrimend(char* str, char ch) {
+    size_t len = strlen(str);
+
+    for (uint8_t i = len; i > 0; i--) {
+        if (str[i] != ch && i != len) { 
+            str[i + 1] = 0; // null-terminate to cut trailing chars
+            break;
+        }
+    }
+}
+
 void* memcpy(void* dest, const void* src, size_t n) {
     uint8_t* d = (uint8_t*) dest;
     const uint8_t* s = (const uint8_t*) src;
