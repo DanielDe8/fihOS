@@ -10,12 +10,12 @@ void putch(char ch) {
     console_putch(ch);
 }
 
-void puts(char *str) {
+void puts(const char *str) {
     console_puts(str);
 }
 
 // %s = string, %c = char, %d = signed decimal, %u = unsigned decimal, %x = (unsiged) hex
-void printf(char *str, ...) {
+void printf(const char *str, ...) {
     va_list args;
     va_start(args, str);
 
