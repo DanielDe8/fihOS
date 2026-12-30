@@ -3,8 +3,8 @@
 #include "lib/stdio.h"
 #include "lib/string.h"
 #include "drivers/tty.h"
-#include "kernel/commands.h"
 #include "drivers/vga_attr.h"
+#include "programs/commands.h"
 
 uint8_t shell_status_code = 0;
 

@@ -3,11 +3,11 @@
 #include "lib/types.h"
 #include "lib/stdio.h"
 #include "drivers/tty.h"
-#include "kernel/shell.h"
-#include "kernel/brainfuck.h"
 #include "drivers/disk.h"
 #include "drivers/pit.h"
 #include "cpu/io.h"
+#include "programs/shell.h"
+#include "programs/brainfuck.h"
 
 const char* command_strings[] = {
     "help",

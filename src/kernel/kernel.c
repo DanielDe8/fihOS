@@ -1,7 +1,6 @@
 #include "lib/types.h"
 #include "lib/string.h"
 #include "drivers/tty.h"
-#include "kernel/shell.h"
 #include "drivers/vga_attr.h"
 #include "drivers/pic.h"
 #include "drivers/disk.h"
@@ -11,6 +10,7 @@
 #include "cpu/gdt.h"
 #include "cpu/idt.h"
 #include "cpu/io.h"
+#include "programs/shell.h"
 
 extern uint8_t __bss_start; // from the default linker script
 extern uint8_t _end;
