@@ -1,47 +1,47 @@
-#include "console.h"
+#include "tty.h"
 
 #include "lib/types.h"
 #include "lib/string.h" 
 #include "drivers/vga.h"
 #include "drivers/keyboard.h"
 
-void console_set_attr_custom(char fg, char bg, char blink) {
+void tty_set_attr_custom(char fg, char bg, char blink) {
     vga_set_attr_custom(fg, bg, blink);
 }
 
-void console_set_attr(char attr)  {
+void tty_set_attr(char attr)  {
     vga_set_attr(attr);
 }
 
-void console_putch(char ch) {
+void tty_putch(char ch) {
     vga_putch(ch);
 }
 
-ssize_t console_write(const char* buf, size_t size) {
+ssize_t tty_write(const char* buf, size_t size) {
     return vga_write(buf, size);
 }
 
-void console_puts(const char* str) {
+void tty_puts(const char* str) {
     vga_puts(str);
 }
 
-void console_clear() {
+void tty_clear() {
     vga_clear();
 }
 
-void console_newline() {
+void tty_newline() {
     vga_newline();
 }
 
-void console_backspace() {
+void tty_backspace() {
     vga_backspace();
 }
 
-char console_getch() {
+char tty_getch() {
     return keyboard_getch_wait();
 }
 
-void console_gets(char* str, size_t str_size) {
+void tty_gets(char* str, size_t str_size) {
     if (str_size == 0) return;
 
     key_event_t key_event;
@@ -80,7 +80,7 @@ void console_gets(char* str, size_t str_size) {
             }
         }
     } while (key_event.key_char != '\n');
-    console_newline();
+    tty_newline();
 
     str[strlen(str)] = 0;
 }

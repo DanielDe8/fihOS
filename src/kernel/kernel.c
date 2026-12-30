@@ -1,6 +1,6 @@
 #include "lib/types.h"
 #include "lib/string.h"
-#include "kernel/console.h"
+#include "drivers/tty.h"
 #include "kernel/shell.h"
 #include "drivers/vga_attr.h"
 #include "drivers/pic.h"
@@ -18,8 +18,8 @@ extern uint8_t _end;
 void kmain() {
     memset(&__bss_start, 0, &_end - &__bss_start); // clear .bss (bufffers n some shit)
 
-    console_set_attr(ATTR_GREENTEXT);
-    console_clear();
+    tty_set_attr(ATTR_GREENTEXT);
+    tty_clear();
 
     gdt_init();
     idt_init();
@@ -29,7 +29,7 @@ void kmain() {
     disk_init();
     enable_interrupts();
 
-    console_newline();
+    tty_newline();
 
     shell_loop();
 

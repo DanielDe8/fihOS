@@ -2,7 +2,7 @@
 
 #include "lib/types.h"
 #include "lib/stdio.h"
-#include "kernel/console.h"
+#include "drivers/tty.h"
 #include "kernel/shell.h"
 #include "kernel/brainfuck.h"
 #include "drivers/disk.h"
@@ -51,7 +51,7 @@ uint8_t cmd_echo(size_t argc, char** argv) {
         puts(argv[i]);
         putch(' ');
     }
-    console_newline();
+    tty_newline();
 
     return 0;
 }
@@ -70,7 +70,7 @@ uint8_t cmd_brainfuck(size_t argc, char** argv) {
         uint8_t ret_code = bf_exec_str(argv[i]);
         if (ret_code != 0) return ret_code;
     }
-    console_newline();
+    tty_newline();
 
     return 0;
 }
@@ -88,7 +88,7 @@ uint8_t cmd_clear(size_t argc, char** argv) {
     (void) argc;
     (void) argv;
 
-    console_clear();
+    tty_clear();
 
     return 0;
 }
@@ -112,7 +112,7 @@ uint8_t cmd_disklist(size_t argc, char** argv) {
     (void) argv;
 
     disk_list();
-    console_newline();
+    tty_newline();
 
     return 0;
 }

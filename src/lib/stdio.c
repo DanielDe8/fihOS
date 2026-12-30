@@ -4,14 +4,14 @@
 #include "lib/types.h"
 #include "lib/stdlib.h"
 #include "lib/string.h"
-#include "kernel/console.h"
+#include "drivers/tty.h"
 
 void putch(char ch) {
-    console_putch(ch);
+    tty_putch(ch);
 }
 
 void puts(const char *str) {
-    console_puts(str);
+    tty_puts(str);
 }
 
 // %s = string, %c = char, %d = signed decimal, %u = unsigned decimal, %x = (unsiged) hex

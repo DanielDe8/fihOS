@@ -3,7 +3,7 @@
 #include "lib/types.h"
 #include "lib/stdio.h"
 #include "lib/string.h"
-#include "kernel/console.h"
+#include "drivers/tty.h"
 
 uint8_t bf_array[BF_ARRAY_SIZE];
 size_t bf_array_ptr = 0;
@@ -37,7 +37,7 @@ uint8_t bf_exec_str(const char* str) {
                 break;
             }
             case ',': {
-                bf_array[bf_array_ptr] = console_getch();
+                bf_array[bf_array_ptr] = tty_getch();
                 break;
             }
             case '.': {

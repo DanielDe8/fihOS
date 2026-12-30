@@ -2,7 +2,7 @@
 
 #include "lib/stdio.h"
 #include "lib/string.h"
-#include "kernel/console.h"
+#include "drivers/tty.h"
 #include "kernel/commands.h"
 #include "drivers/vga_attr.h"
 
@@ -12,11 +12,11 @@ void shell_loop() {
     char input_buffer[SHELL_INP_BUFSIZE];
 
     while (1) {
-        if (shell_status_code) console_set_attr(ATTR_ERROR);
+        if (shell_status_code) tty_set_attr(ATTR_ERROR);
         puts("> ");
-        console_set_attr(ATTR_GREENTEXT);
+        tty_set_attr(ATTR_GREENTEXT);
 
-        console_gets(input_buffer, SHELL_INP_BUFSIZE);
+        tty_gets(input_buffer, SHELL_INP_BUFSIZE);
 
         char* argv[SHELL_ARGS_BUFSIZE];
         size_t argc = strsplit(input_buffer, SHELL_ARGS_DELIMITERS, argv, SHELL_ARGS_BUFSIZE);
