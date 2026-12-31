@@ -97,9 +97,12 @@ void vga_backspace() {
 }
 
 ssize_t vga_write(const char* buf, size_t size) {
+    size_t ret = size;
+
     while (size--) vga_putch_unsync(*buf++);
     vga_sync_cursor();
-    return size;
+    
+    return ret;
 }
 
 void vga_puts(const char* str) {
