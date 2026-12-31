@@ -17,7 +17,7 @@ void tty_putch(char ch) {
     vga_putch(ch);
 }
 
-ssize_t tty_write(const char* buf, size_t size) {
+ssize_t tty_write(const void* buf, size_t size) {
     return vga_write(buf, size);
 }
 
