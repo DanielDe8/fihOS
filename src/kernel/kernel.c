@@ -7,6 +7,7 @@
 #include "drivers/keyboard.h"
 #include "drivers/pit.h"
 #include "drivers/ata_pio.h"
+#include "fs/fs.h"
 #include "cpu/gdt.h"
 #include "cpu/idt.h"
 #include "cpu/io.h"
@@ -28,6 +29,8 @@ void kmain() {
     pit_init();
     disk_init();
     enable_interrupts();
+
+    fs_init();
 
     tty_newline();
 
