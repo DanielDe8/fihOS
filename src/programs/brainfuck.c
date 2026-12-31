@@ -17,7 +17,7 @@ uint8_t bf_exec_str(const char* str) {
     size_t bf_src_ptr = 0;
 
     while (str[bf_src_ptr]) {
-        switch (str[bf_src_ptr]) { // doesnt include loops
+        switch (str[bf_src_ptr]) {
             case '+': {
                 bf_array[bf_array_ptr]++;
                 break;
