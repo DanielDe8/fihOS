@@ -25,12 +25,12 @@ IMG2 := disk2.img
 
 KERNEL_ADDRESS := 0x10000
 
-$(OUT_DIR)/%.bin: $(BOOT_DIR)/%.asm $(BOOT_DIR)/kernel_sectors.asm $(BOOT_DIR)/*.asm
+$(OUT_DIR)/%.bin: $(BOOT_DIR)/%.asm $(OUT_DIR)/kernel_sectors.asm $(BOOT_DIR)/*.asm
 	@mkdir -p $(dir $@)
 	$(ASM) $< -f bin -o $@
 
 # bytes / 512 -> sectors; + 511 to ceil
-$(BOOT_DIR)/kernel_sectors.asm: $(OUT_DIR)/kernel.bin
+$(OUT_DIR)/kernel_sectors.asm: $(OUT_DIR)/kernel.bin
 	@sectors=$$(( ($$(wc -c < $<) + 511) / 512 )); \
 	echo "KERNEL SECTORS: $$sectors"; \
 	echo "KERNEL_SECTORS equ $$sectors" > $@
