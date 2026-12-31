@@ -4,10 +4,13 @@
 NAME := fihos
 
 OUT_DIR := ./out
-KERNEL_DIR := kernel
-KERNEL_OUT_DIR := $(OUT_DIR)/$(KERNEL_DIR)
 BOOT_DIR := boot
 BOOT_OUT_DIR := $(OUT_DIR)/$(BOOT_DIR)
+KERNEL_DIR := kernel
+KERNEL_OUT_DIR := $(OUT_DIR)/$(KERNEL_DIR)
+LIBC_DIR := libc
+LIBC_OUT_DIR := $(OUT_DIR)/$(LIBC_DIR)
+LIBC_KERNEL_OUT_DIR := $(LIBC_OUT_DIR)/kernel
 IMG_DIR := ./img
 
 KERNEL_INCLUDE_DIR := $(KERNEL_DIR)
@@ -17,7 +20,15 @@ KERNEL_HEADERS := $(shell find $(KERNEL_DIR) -type f -name "*.h")
 KERNEL_OBJS := $(patsubst $(KERNEL_DIR)/%.c, $(KERNEL_OUT_DIR)/%.o, $(KERNEL_C_SOURCES)) \
 			   $(patsubst $(KERNEL_DIR)/%.asm, $(KERNEL_OUT_DIR)/%.o, $(KERNEL_ASM_SOURCES))
 
-KERNEL_CFLAGS := -ffreestanding -m32 -mgeneral-regs-only -I$(KERNEL_INCLUDE_DIR) -Wall -Wextra
+KERNEL_CFLAGS := -ffreestanding -m32 -mgeneral-regs-only -I$(KERNEL_INCLUDE_DIR) -I$(LIBC_DIR) -Wall -Wextra
+
+LIBC_C_SOURCES := $(shell find $(LIBC_DIR) -type f -name "*.c")
+LIBC_ASM_SOURCES := $(shell find $(LIBC_DIR) -type f -name "*.asm")
+LIBC_HEADERS := $(shell find $(LIBC_DIR) -type f -name "*.h")
+LIBC_KERNEL_OBJS := $(patsubst $(LIBC_DIR)/%.c, $(LIBC_KERNEL_OUT_DIR)/%.o, $(LIBC_C_SOURCES)) \
+					$(patsubst $(LIBC_DIR)/%.asm, $(LIBC_KERNEL_OUT_DIR)/%.o, $(LIBC_ASM_SOURCES))
+LIBC_KERNEL_CFLAGS := $(KERNEL_CFLAGS) -D __libc_kernel
+LIBK := $(LIBC_OUT_DIR)/libk.a
 
 CROSS_COMPILE := i386-elf-
 CC := $(CROSS_COMPILE)gcc
@@ -31,6 +42,8 @@ IMG2 := disk2.img
 
 KERNEL_ADDRESS := 0x10000
 
+### BOOTLOADER ###
+
 $(BOOT_OUT_DIR)/%.bin: $(BOOT_DIR)/%.asm $(BOOT_OUT_DIR)/kernel_sectors.asm $(BOOT_DIR)/*.asm
 	@mkdir -p $(dir $@)
 	$(ASM) $< -f bin -o $@
@@ -42,21 +55,35 @@ $(BOOT_OUT_DIR)/kernel_sectors.asm: $(KERNEL_OUT_DIR)/kernel.bin
 	echo "KERNEL SECTORS: $$sectors"; \
 	echo "KERNEL_SECTORS equ $$sectors" > $@
 
-$(KERNEL_OUT_DIR)/%.o: */%.asm $(KERNEL_HEADERS)
+### KERNEL ###
+
+$(KERNEL_OUT_DIR)/%.o: $(KERNEL_DIR)/%.asm $(KERNEL_HEADERS)
 	@mkdir -p $(dir $@)
 	$(ASM) $< -f elf -o $@
 
-$(KERNEL_OUT_DIR)/%.o: */%.c $(KERNEL_HEADERS)
+$(KERNEL_OUT_DIR)/%.o: $(KERNEL_DIR)/%.c $(KERNEL_HEADERS) $(LIBC_HEADERS)
 	@mkdir -p $(dir $@)
 	$(CC) $(KERNEL_CFLAGS) -c $< -o $@
 
-$(KERNEL_OUT_DIR)/kernel.bin: $(KERNEL_OUT_DIR)/kernel_entry.o $(KERNEL_OBJS)
+$(KERNEL_OUT_DIR)/kernel.bin: $(KERNEL_OUT_DIR)/kernel_entry.o $(KERNEL_OBJS) $(LIBK)
 	@mkdir -p $(dir $@)
 	$(LD) -o $@ -Ttext $(KERNEL_ADDRESS) $^ --oformat binary -e kernel_entry
 
 $(OUT_DIR)/image.bin: $(BOOT_OUT_DIR)/boot.bin $(KERNEL_OUT_DIR)/kernel.bin
 	@mkdir -p $(dir $@)
 	cat $^ > $@
+
+### LIBC ###
+
+$(LIBC_KERNEL_OUT_DIR)/%.o: $(LIBC_DIR)/%.c $(LIBC_HEADERS) $(KERNEL_HEADERS)
+	@mkdir -p $(dir $@)
+	$(CC) $(LIBC_KERNEL_CFLAGS) -c $< -o $@
+
+$(LIBK): $(LIBC_KERNEL_OBJS)
+	@mkdir -p $(dir $@)
+	$(AR) rcs $@ $^
+
+## THE REST ###
 
 $(IMG): $(OUT_DIR)/image.bin
 	@mkdir -p $(dir $@)

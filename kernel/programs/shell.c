@@ -1,7 +1,7 @@
 #include "shell.h"
 
-#include "lib/stdio.h"
-#include "lib/string.h"
+#include <stdio.h>
+#include <string.h>
 #include "drivers/tty.h"
 #include "drivers/vga_attr.h"
 #include "programs/commands.h"

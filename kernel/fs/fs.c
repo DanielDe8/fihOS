@@ -1,7 +1,7 @@
 #include "fs.h"
 
-#include "lib/types.h"
-#include "lib/string.h"
+#include <types.h>
+#include <string.h>
 #include "drivers/disk.h"
 #include "fs/fat16.h"
 #include "fs/devfs.h"

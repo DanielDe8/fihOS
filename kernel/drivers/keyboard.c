@@ -1,7 +1,7 @@
 #include "keyboard.h"
 
-#include "lib/types.h"
-#include "lib/stdio.h"
+#include <types.h>
+#include <stdio.h>
 #include "drivers/pic.h"
 #include "drivers/ps2.h"
 #include "drivers/keymap.h"

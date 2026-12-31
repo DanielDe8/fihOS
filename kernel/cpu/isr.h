@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/types.h"
+#include <types.h>
 
 typedef struct {
     uint32_t eip, cs, eflags, esp, ss;

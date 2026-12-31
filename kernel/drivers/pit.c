@@ -1,6 +1,6 @@
 #include "pit.h"
 
-#include "lib/types.h"
+#include <types.h>
 #include "drivers/pic.h"
 #include "cpu/io.h"
 #include "cpu/isr.h"

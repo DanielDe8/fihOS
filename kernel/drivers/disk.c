@@ -1,8 +1,8 @@
 #include "disk.h"
 
-#include "lib/types.h"
-#include "lib/string.h"
-#include "lib/stdio.h"
+#include <types.h>
+#include <string.h>
+#include <stdio.h>
 #include "drivers/ata_pio.h"
 
 disk_t disks[4];

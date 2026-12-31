@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/types.h"
+#include <types.h>
 
 #define ATA_DATA_PORT       0x1F0
 #define ATA_ERROR_PORT      0x1F1

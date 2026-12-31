@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/types.h"
+#include <types.h>
 
 // from https://wiki.osdev.org/Inline_Assembly/Examples#I.2FO_access
 static inline uint8_t inb(uint16_t port) {

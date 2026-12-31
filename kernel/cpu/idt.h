@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/types.h"
+#include <types.h>
 
 #define IDT_MAX_ENTRIES 256
 

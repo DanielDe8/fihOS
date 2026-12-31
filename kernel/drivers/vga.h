@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/types.h"
+#include <types.h>
 
 #define VGA_SCREEN_X 80
 #define VGA_SCREEN_Y 25

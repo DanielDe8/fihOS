@@ -1,7 +1,7 @@
 #include "stdlib.h"
 
-#include "lib/types.h"
-#include "lib/string.h"
+#include <types.h>
+#include <string.h>
 
 void itoa(int32_t n, char* out) {
     int8_t sign = 1;

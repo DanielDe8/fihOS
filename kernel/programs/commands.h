@@ -1,7 +1,7 @@
 #pragma once
 
-#include "lib/types.h"
-#include "lib/stdio.h"
+#include <types.h>
+#include <stdio.h>
 
 extern const char* command_strings[];
 extern uint8_t (*command_functions[])(size_t, char**);

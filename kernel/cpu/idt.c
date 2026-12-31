@@ -1,7 +1,7 @@
 #include "idt.h"
 
-#include "lib/types.h"
-#include "lib/stdio.h"
+#include <types.h>
+#include <stdio.h>
 #include "cpu/gdt.h"
 #include "cpu/isr.h"
 

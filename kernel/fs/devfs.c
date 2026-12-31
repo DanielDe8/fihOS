@@ -1,8 +1,8 @@
 #include "devfs.h"
 
-#include "lib/types.h"
-#include "lib/string.h"
-#include "lib/stdio.h"
+#include <types.h>
+#include <string.h>
+#include <stdio.h>
 #include "drivers/tty.h"
 #include "fs/fs.h"
 

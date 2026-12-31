@@ -1,6 +1,6 @@
 #include "irq.h"
 
-#include "lib/types.h"
+#include <types.h>
 #include "drivers/pic.h"
 #include "cpu/idt.h"
 

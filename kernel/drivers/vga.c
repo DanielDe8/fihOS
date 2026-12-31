@@ -1,6 +1,6 @@
 #include "vga.h"
 
-#include "lib/types.h"
+#include <types.h>
 #include "cpu/io.h"
 
 static volatile uint16_t* VGA_MEM = (uint16_t*) 0xb8000;

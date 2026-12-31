@@ -1,5 +1,5 @@
-#include "lib/types.h"
-#include "lib/string.h"
+#include <types.h>
+#include <string.h>
 #include "drivers/tty.h"
 #include "drivers/vga_attr.h"
 #include "drivers/pic.h"

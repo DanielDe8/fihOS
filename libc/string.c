@@ -1,6 +1,6 @@
 #include "string.h"
 
-#include "lib/types.h"
+#include <types.h>
 
 size_t strlen(const char* str) {
     size_t len = 0;

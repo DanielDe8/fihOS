@@ -1,7 +1,7 @@
 #include "tty.h"
 
-#include "lib/types.h"
-#include "lib/string.h" 
+#include <types.h>
+#include <string.h> 
 #include "drivers/vga.h"
 #include "drivers/keyboard.h"
 

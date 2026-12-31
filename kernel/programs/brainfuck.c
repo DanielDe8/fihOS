@@ -1,8 +1,8 @@
 #include "brainfuck.h"
 
-#include "lib/types.h"
-#include "lib/stdio.h"
-#include "lib/string.h"
+#include <types.h>
+#include <stdio.h>
+#include <string.h>
 #include "drivers/tty.h"
 
 uint8_t bf_array[BF_ARRAY_SIZE];

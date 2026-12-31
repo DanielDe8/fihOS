@@ -1,6 +1,6 @@
 #include "isr.h"
 
-#include "lib/stdio.h"
+#include <stdio.h>
 #include "cpu/io.h"
 #include "cpu/idt.h"
 #include "drivers/vga_attr.h"

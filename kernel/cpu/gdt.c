@@ -1,6 +1,6 @@
 #include "gdt.h"
 
-#include "lib/types.h"
+#include <types.h>
 
 typedef struct {
     uint16_t limit_low;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/types.h"
+#include <types.h>
 
 #define STDLIB_ITOA_BUFSIZE 16
 

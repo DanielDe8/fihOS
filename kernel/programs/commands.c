@@ -1,7 +1,7 @@
 #include "commands.h"
 
-#include "lib/types.h"
-#include "lib/stdio.h"
+#include <types.h>
+#include <stdio.h>
 #include "drivers/tty.h"
 #include "drivers/disk.h"
 #include "drivers/pit.h"

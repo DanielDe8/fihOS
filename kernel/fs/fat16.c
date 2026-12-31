@@ -1,8 +1,8 @@
 #include "fat16.h"
 
-#include "lib/types.h"
-#include "lib/string.h"
-#include "lib/stdio.h"
+#include <types.h>
+#include <string.h>
+#include <stdio.h>
 #include "drivers/disk.h"
 #include "fs/fs.h"
 

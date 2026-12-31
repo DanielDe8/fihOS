@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/types.h"
+#include <types.h>
 
 #define FS_MAX_VOLUMES 8
 #define FS_MAX_FILES 256

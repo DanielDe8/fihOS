@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lib/types.h"
+#include <types.h>
 
 #define SHELL_INP_BUFSIZE 256
 #define SHELL_ARGS_BUFSIZE 128
