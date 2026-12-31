@@ -1,4 +1,4 @@
-%include "out/kernel_sectors.asm"
+%include "out/boot/kernel_sectors.asm"
 
 %macro LoadKernel 0
     mov ax, KERNEL_SEGMENT

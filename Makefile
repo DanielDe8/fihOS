@@ -3,20 +3,26 @@
 
 NAME := fihos
 
-SRC_DIR := ./src
 OUT_DIR := ./out
+KERNEL_DIR := kernel
+KERNEL_OUT_DIR := $(OUT_DIR)/$(KERNEL_DIR)
+BOOT_DIR := boot
+BOOT_OUT_DIR := $(OUT_DIR)/$(BOOT_DIR)
 IMG_DIR := ./img
-BOOT_DIR := ./boot
-INCLUDE_DIR := $(SRC_DIR)
-C_SOURCES := $(shell find $(SRC_DIR) -type f -name "*.c")
-ASM_SOURCES := $(shell find $(SRC_DIR) -type f -name "*.asm")
-HEADERS := $(shell find $(SRC_DIR) -type f -name "*.h")
-OBJ_FILES := $(patsubst $(SRC_DIR)/%.c, $(OUT_DIR)/%.o, $(C_SOURCES)) \
-			 $(patsubst $(SRC_DIR)/%.asm, $(OUT_DIR)/%.o, $(ASM_SOURCES))
 
-CC := i386-elf-gcc
-CFLAGS := -ffreestanding -m32 -mgeneral-regs-only -I$(INCLUDE_DIR) -Wall -Wextra
-LD := i386-elf-ld
+KERNEL_INCLUDE_DIR := $(KERNEL_DIR)
+KERNEL_C_SOURCES := $(shell find $(KERNEL_DIR) -type f -name "*.c")
+KERNEL_ASM_SOURCES := $(shell find $(KERNEL_DIR) -type f -name "*.asm")
+KERNEL_HEADERS := $(shell find $(KERNEL_DIR) -type f -name "*.h")
+KERNEL_OBJS := $(patsubst $(KERNEL_DIR)/%.c, $(KERNEL_OUT_DIR)/%.o, $(KERNEL_C_SOURCES)) \
+			   $(patsubst $(KERNEL_DIR)/%.asm, $(KERNEL_OUT_DIR)/%.o, $(KERNEL_ASM_SOURCES))
+
+KERNEL_CFLAGS := -ffreestanding -m32 -mgeneral-regs-only -I$(KERNEL_INCLUDE_DIR) -Wall -Wextra
+
+CROSS_COMPILE := i386-elf-
+CC := $(CROSS_COMPILE)gcc
+LD := $(CROSS_COMPILE)ld
+AR := $(CROSS_COMPILE)ar
 ASM := nasm
 QEMU := qemu-system-i386
 
@@ -25,29 +31,30 @@ IMG2 := disk2.img
 
 KERNEL_ADDRESS := 0x10000
 
-$(OUT_DIR)/%.bin: $(BOOT_DIR)/%.asm $(OUT_DIR)/kernel_sectors.asm $(BOOT_DIR)/*.asm
+$(BOOT_OUT_DIR)/%.bin: $(BOOT_DIR)/%.asm $(BOOT_OUT_DIR)/kernel_sectors.asm $(BOOT_DIR)/*.asm
 	@mkdir -p $(dir $@)
 	$(ASM) $< -f bin -o $@
 
 # bytes / 512 -> sectors; + 511 to ceil
-$(OUT_DIR)/kernel_sectors.asm: $(OUT_DIR)/kernel.bin
+$(BOOT_OUT_DIR)/kernel_sectors.asm: $(KERNEL_OUT_DIR)/kernel.bin
+	@mkdir -p $(dir $@)
 	@sectors=$$(( ($$(wc -c < $<) + 511) / 512 )); \
 	echo "KERNEL SECTORS: $$sectors"; \
 	echo "KERNEL_SECTORS equ $$sectors" > $@
 
-$(OUT_DIR)/%.o: */%.asm $(HEADERS)
+$(KERNEL_OUT_DIR)/%.o: */%.asm $(KERNEL_HEADERS)
 	@mkdir -p $(dir $@)
 	$(ASM) $< -f elf -o $@
 
-$(OUT_DIR)/%.o: */%.c $(HEADERS)
+$(KERNEL_OUT_DIR)/%.o: */%.c $(KERNEL_HEADERS)
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(KERNEL_CFLAGS) -c $< -o $@
 
-$(OUT_DIR)/kernel.bin: $(OUT_DIR)/kernel_entry.o $(OBJ_FILES)
+$(KERNEL_OUT_DIR)/kernel.bin: $(KERNEL_OUT_DIR)/kernel_entry.o $(KERNEL_OBJS)
 	@mkdir -p $(dir $@)
 	$(LD) -o $@ -Ttext $(KERNEL_ADDRESS) $^ --oformat binary -e kernel_entry
 
-$(OUT_DIR)/image.bin: $(OUT_DIR)/boot.bin $(OUT_DIR)/kernel.bin
+$(OUT_DIR)/image.bin: $(BOOT_OUT_DIR)/boot.bin $(KERNEL_OUT_DIR)/kernel.bin
 	@mkdir -p $(dir $@)
 	cat $^ > $@
 
@@ -71,7 +78,7 @@ run_bin: $(OUT_DIR)/image.bin
 	$(QEMU) -hda $<
 
 clean:
-	@rm -rf $(OUT_DIR) $(IMG_DIR) $(BOOT_DIR)/kernel_sectors.asm $(IMG2)
+	@rm -rf $(OUT_DIR) $(IMG_DIR) $(IMG2)
 
 install: build
 	sudo dd if=out/image.bin of=$(DEVICE) bs=512 conv=notrunc,sync
