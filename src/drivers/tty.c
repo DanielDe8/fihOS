@@ -5,6 +5,9 @@
 #include "drivers/vga.h"
 #include "drivers/keyboard.h"
 
+static char tty_read_buf[TTY_READ_BUFSIZE + 1]; // + 1 for \0 at the end; tty_read removes \0 inside the buffer
+static size_t tty_read_pos;
+
 void tty_set_attr_custom(char fg, char bg, char blink) {
     vga_set_attr_custom(fg, bg, blink);
 }
@@ -83,4 +86,25 @@ void tty_gets(char* str, size_t str_size) {
     tty_newline();
 
     str[strlen(str)] = 0;
+}
+
+ssize_t tty_read(void* buf, size_t size) {
+    if (size == 0) return 0;
+
+    char* read_buf_offset = &tty_read_buf[tty_read_pos];
+
+    if (tty_read_pos == 0) { // no chars buffered -> gets and block
+        tty_gets(tty_read_buf, TTY_READ_BUFSIZE);
+        tty_read_buf[strlen(tty_read_buf)] = '\n'; // ends with \n instead of \0
+    }
+
+    size_t remaining = strchr(read_buf_offset, '\n') - read_buf_offset + 1; // + 1 to include the \n itself
+    size_t copy_size = size > remaining ? remaining : size; // TODO: implement and use MIN (2:40 am rn and im too lazy)
+
+    memcpy(buf, read_buf_offset, copy_size);
+
+    if (copy_size == remaining) tty_read_pos = 0; // no chars buffered (empty buffer) -> can reset pos
+    else tty_read_pos += copy_size; // chars still buffered -> move pos
+
+    return copy_size;
 }
