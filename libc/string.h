@@ -10,6 +10,8 @@ const char* strnchr(const char* str, char ch, size_t n);
 void strrev(char* str);
 int strcmp(const char* str1, const char* str2);
 int strncmp(const char* str1, const char* str2, size_t n);
+char* strcpy(char* dest, char* src);
+char* strncpy(char* dest, char* src, size_t n);
 char* strupr(char* str);
 size_t strsplit(char* str, const char* delimiters, char** tokens, size_t max_tokens);
 void strinsert(char* str, size_t at, char ch, size_t max_len);
