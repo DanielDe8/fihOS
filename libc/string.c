@@ -61,13 +61,13 @@ int strncmp(const char* str1, const char* str2, size_t n) {
     return n == 0 ? 0 : (uint8_t) *str1 - (uint8_t) *str2; // n == 0 (checked n chars) -> return 0
 }
 
-char* strcpy(char* dest, char* src) {
+char* strcpy(char* dest, const char* src) {
     char* ret = dest;
     while (*src) *dest++ = *src++;
     return ret;
 }
 
-char* strncpy(char* dest, char* src, size_t n) {
+char* strncpy(char* dest, const char* src, size_t n) {
     char* ret = dest;
     while (n-- > 0 && *src) *dest++ = *src++;
     return ret;
