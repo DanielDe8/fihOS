@@ -16,10 +16,28 @@ void strcat(char* dest, const char* src) {
     *dest = 0;
 }
 
+void strncat(char* dest, const char* src, size_t n) {
+    dest += strlen(dest); // go to the end of the string
+    while (n-- > 0 && *src) *dest++ = *src++;
+    
+    *dest = 0;
+}
+
 const char* strchr(const char* str, char ch) {
     do { 
         if (*str == ch) return str;
     } while (*str++);
+
+    return NULL;
+}
+
+const char* strnchr(const char* str, char ch, size_t n) {
+    if (n == 0) return NULL;
+
+    n--; // bc its a do-while
+    do { 
+        if (*str == ch) return str;
+    } while (n-- > 0 && *str++);
 
     return NULL;
 }
