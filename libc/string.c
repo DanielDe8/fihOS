@@ -33,12 +33,12 @@ void strrev(char* str) {
     }
 }
 
-int16_t strcmp(const char* str1, const char* str2) {
+int strcmp(const char* str1, const char* str2) {
     while (*str1 && (*str1 == *str2)) { str1++; str2++; }
     return (uint8_t) *str1 - (uint8_t) *str2;
 }
 
-int16_t strncmp(const char* str1, const char* str2, size_t n) {
+int strncmp(const char* str1, const char* str2, size_t n) {
     while (n > 0 && *str1 && (*str1 == *str2)) { str1++; str2++; n--; }
     return n == 0 ? 0 : (uint8_t) *str1 - (uint8_t) *str2; // n == 0 (checked n chars) -> return 0
 }
@@ -125,7 +125,7 @@ void* memset(void *dest, uint8_t val, size_t n) {
     return dest;
 }
 
-int16_t memcmp(void* p1, void* p2, size_t n) {
+int memcmp(void* p1, void* p2, size_t n) {
     uint8_t* b1 = (uint8_t*) p1;
     uint8_t* b2 = (uint8_t*) p2;
 
