@@ -43,6 +43,17 @@ int strncmp(const char* str1, const char* str2, size_t n) {
     return n == 0 ? 0 : (uint8_t) *str1 - (uint8_t) *str2; // n == 0 (checked n chars) -> return 0
 }
 
+char* strupr(char* str) {
+    char* ret = str;
+    while (*str) {
+        if (*str >= 'a' && *str <= 'z') {
+            *str += 'A' - 'a';
+        }
+        str++;
+    }
+    return ret;
+}
+
 size_t strsplit(char* str, const char* delimiters, char** tokens, size_t max_tokens) {
     size_t token_i = 0;
 
