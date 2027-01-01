@@ -124,3 +124,13 @@ void* memset(void *dest, uint8_t val, size_t n) {
 
     return dest;
 }
+
+int16_t memcmp(void* p1, void* p2, size_t n) {
+    uint8_t* b1 = (uint8_t*) p1;
+    uint8_t* b2 = (uint8_t*) p2;
+
+    while (n > 0 && (*b1 == *b2)) { b1++; b2++; n--; }
+    if (n == 0) return 0;
+
+    return *b1 - *b2;
+}

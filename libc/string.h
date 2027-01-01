@@ -14,4 +14,5 @@ void strremove(char* str, size_t at);
 void strtrimend(char* str, char ch);
 void* memcpy(void* dest, const void* src, size_t n);
 void* memmove(void* dest, const void* src, size_t n);
-void* memset(void *dest, uint8_t val, size_t n);
+void* memset(void* dest, uint8_t val, size_t n);
+int16_t memcmp(void* p1, void* p2, size_t n);
