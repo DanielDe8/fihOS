@@ -103,6 +103,8 @@ ssize_t fat16_open(fs_file_t* file, const char* path) {
 
                 file->api_data = entries_entry;
                 file->size = entry->size;
+                file->path = entries_entry->filename;
+                file->path_len = 11;
 
                 return 0;
             }

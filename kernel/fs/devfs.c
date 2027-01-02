@@ -38,6 +38,8 @@ ssize_t devfs_open(fs_file_t* file, const char* path) {
 
         if (strcmp(path, device->path) == 0) {
             file->api_data = device;
+            file->path = device->path;
+            file->path_len = strlen(device->path);
             return 0;
         }
     }

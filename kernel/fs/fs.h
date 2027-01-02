@@ -19,6 +19,8 @@ typedef struct {
 
 typedef struct {
     bool_t present;
+    const char* path;
+    uint16_t path_len;
     uint8_t flags;
     size_t size;
     size_t offset;

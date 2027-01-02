@@ -130,7 +130,9 @@ uint8_t cmd_lsof(size_t argc, char** argv) {
         fs_file_t* file = &fs_files[fd];
         if (!file->present) continue;
 
-        printf("%d: [VOL %s] %s?\n", fd, file->volume->label, file->volume->mountpoint);
+        printf("%d: [VOL %s] %s", fd, file->volume->label, file->volume->mountpoint);
+        tty_write(file->path, file->path_len);
+        tty_newline();
     }
 
     tty_newline();
