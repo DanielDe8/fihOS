@@ -104,8 +104,6 @@ ssize_t fat16_open(fs_file_t* file, const char* path) {
                 file->api_data = entries_entry;
                 file->size = entry->size;
 
-                printf("[FAT OPEN] (%s) is (%d) B, starts at (%d)", path, file->size, entry->cluster_low);
-
                 return 0;
             }
         }
