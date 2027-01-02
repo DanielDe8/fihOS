@@ -157,8 +157,8 @@ uint8_t cmd_cat(size_t argc, char** argv) {
         return 1;
     }
 
-    puts(cat_buf);
-    fs_close(fd);    
+    tty_write(cat_buf, read);
+    fs_close(fd);
 
     return 0;
 }
