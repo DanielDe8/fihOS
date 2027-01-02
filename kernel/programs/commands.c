@@ -5,6 +5,7 @@
 #include "drivers/tty.h"
 #include "drivers/disk.h"
 #include "drivers/pit.h"
+#include "fs/fs.h"
 #include "cpu/io.h"
 #include "programs/shell.h"
 #include "programs/brainfuck.h"
@@ -20,6 +21,8 @@ const char* command_strings[] = {
     "cls",
     "sleep",
     "disklist",
+    "lsof",
+    "cat"
 };
 
 uint8_t (*command_functions[])(size_t, char**) = {
@@ -33,6 +36,8 @@ uint8_t (*command_functions[])(size_t, char**) = {
     &cmd_clear,
     &cmd_sleep,
     &cmd_disklist,
+    &cmd_lsof,
+    &cmd_cat
 };
 
 const size_t command_count = sizeof(command_strings) / sizeof(const char*);
@@ -113,6 +118,45 @@ uint8_t cmd_disklist(size_t argc, char** argv) {
 
     disk_list();
     tty_newline();
+
+    return 0;
+}
+
+uint8_t cmd_lsof(size_t argc, char** argv) {
+    (void) argc;
+    (void) argv;
+
+    for (size_t fd = 0; fd < FS_MAX_FILES; fd++) {
+        fs_file_t* file = &fs_files[fd];
+        if (!file->present) continue;
+
+        printf("%d: [VOL %s] %s?\n", fd, file->volume->label, file->volume->mountpoint);
+    }
+
+    tty_newline();
+
+    return 0;
+}
+
+static char cat_buf[513];
+uint8_t cmd_cat(size_t argc, char** argv) {
+    if (argc < 2) return 1;
+
+    ssize_t fd = fs_open(argv[1]);
+    if (fd < 0) {
+        printf("Open failed: %d\n", fd);
+        return 1;
+    }
+
+    ssize_t read = fs_read(fd, cat_buf, 512);
+    if (read < 0) {
+        printf("Read failed: %d\n", read);
+        fs_close(fd);
+        return 1;
+    }
+
+    puts(cat_buf);
+    fs_close(fd);    
 
     return 0;
 }
