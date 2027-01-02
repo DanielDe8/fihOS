@@ -10,6 +10,7 @@
 const fs_api_t fat16_api = (fs_api_t) {
     .open = &fat16_open,
     .close = &fat16_close,
+    .read = &fat16_read,
 };
 
 fat16_volume_t fat16_volumes[FS_MAX_VOLUMES];
@@ -116,6 +117,56 @@ ssize_t fat16_open(fs_file_t* file, const char* path) {
 ssize_t fat16_close(fs_file_t* file) {
     *((fat16_entry_t*) file->api_data) = (fat16_entry_t) { 0 }; // clear entry = free the slot
     return 0;
+}
+
+ssize_t fat16_read(fs_file_t* file, void* buf, size_t size) {
+    fat16_volume_t* fat_volume = file->volume->api_data;
+    fat16_entry_t* fat_entry = file->api_data;
+    uint8_t* buf8 = (uint8_t*) buf;
+    uint8_t err;
+
+    size_t bytes_read = 0;
+    size_t offset_bytes = file->offset % 512;
+    uint16_t offset_sectors = (file->offset / 512) % fat_volume->sec_per_clust;
+    uint16_t offset_clusters = file->offset / (fat_volume->sec_per_clust * 512);
+
+    uint16_t cluster = fat_entry->cluster_low;
+
+    if (file->offset > file->size) return 0;
+    size = MIN(size, file->size - file->offset); // dont read past eof
+
+    while (bytes_read < size && cluster < 0xfff8) {
+        if (offset_clusters == 0) {
+            for (uint8_t sec_i = offset_sectors; sec_i < fat_volume->sec_per_clust; sec_i++) {
+                offset_sectors = 0; // offset sectors only the first cluster
+
+                size_t read_bytes = MIN(512 - offset_bytes, size - bytes_read);
+                if (read_bytes == 0) break;
+
+                err = disk_read(
+                    disk_buffer8, fat_volume->disk, 
+                    fat_volume->data_start + ((cluster - 2) * fat_volume->sec_per_clust) + sec_i,
+                    1
+                );
+                if (err) return -err - 2;
+
+                memcpy(&buf8[bytes_read], &disk_buffer8[offset_bytes], read_bytes);
+                offset_bytes = 0; // offset bytes only on the first sector
+
+                bytes_read += read_bytes; // bytes_read in past tense
+            }
+
+            if (bytes_read >= size) break;
+        } else offset_clusters--;
+        
+        err = disk_read(disk_buffer8, fat_volume->disk, fat_volume->res_sec + ((cluster * 2) / 512), 1); // read fat
+        if (err) return -err - 2;
+
+        cluster = disk_buffer[cluster % 256];
+    }
+
+    file->offset += bytes_read;
+    return bytes_read;
 }
 
 ssize_t fat16_entry_slot() {

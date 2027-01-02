@@ -56,5 +56,6 @@ extern fat16_volume_t fat16_volumes[FS_MAX_VOLUMES];
 uint8_t fat16_mount(fs_volume_t* volume, const char* mountpoint, uint8_t disk);
 ssize_t fat16_open(fs_file_t* file, const char* path);
 ssize_t fat16_close(fs_file_t* file);
+ssize_t fat16_read(fs_file_t* file, void* buf, size_t size);
 ssize_t fat16_entry_slot();
 int8_t fat16_path_8_3(char* path_8_3, const char* path);
